@@ -41,10 +41,12 @@ Thumbs.db
 node_modules/
 dist/
 build/
+tools/
 .cache/
 .vite/
 *.map
 *.log
+.cwick*
 
 # Local configuration and credentials
 .env

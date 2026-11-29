@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="cwick by Landapi — a pure-C on-device engine for complete GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017 and MiniMax-M3.1-Flash checkpoints on Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs.">
+<meta name="description" content="cwick by Landapi — a pure-C on-device engine for ten complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
 <meta name="theme-color" content="#f4f9fa">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
-<meta property="og:title" content="cwick | Run the whole model · Landapi">
-<meta property="og:description" content="cwick by Landapi — a pure-C on-device engine for complete GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017 and MiniMax-M3.1-Flash checkpoints on Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs.">
+<meta property="og:title" content="cwick | Run high-precision models on-device · Landapi">
+<meta property="og:description" content="cwick by Landapi — a pure-C on-device engine for ten complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
 <meta property="og:image" content="logo-mark.jpg">
 <meta name="twitter:card" content="summary">
-<title>cwick | Landapi</title>
+<title>cwick | Run high-precision models on-device · Landapi</title>
 <link rel="icon" type="image/jpeg" href="logo-mark.jpg">
 <link rel="preload" as="image" href="logo-mark.jpg">
 <link rel="stylesheet" href="styles.css">
@@ -90,8 +90,8 @@
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="hero.eyebrow">Pure C · on-device inference engine</p>
           <h1>cwick<span class="dot">.</span></h1>
-          <p class="hero-lead" data-i18n="hero.lead">Run the whole model, not a smaller one.</p>
-          <p class="hero-desc" data-i18n="hero.desc">A pure-C on-device inference engine running complete, never-pruned checkpoints across text, image, video, music and speech — GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Qwen3.5-9B, Inkling-2-Mini, MiniMax-H3-Image, MiniMax-H3, MiniMax-Music3 and Sophon-Realtime-32B-Tag — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic-, Systemone-compatible APIs plus image, video, music and realtime speech endpoints.</p>
+          <p class="hero-lead" data-i18n="hero.lead">Run high-precision models on-device.</p>
+          <p class="hero-desc" data-i18n="hero.desc">A pure-C on-device inference engine running ten complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Inkling-2-Mini and WeMM-Video-35BA3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/landpai/cwick" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.cta.github">View on GitHub</span> ↗</a>
             <a class="btn btn-ghost" href="#quickstart" data-go="quickstart"><span data-i18n="hero.cta.local">Quick start</span> →</a>
@@ -109,11 +109,11 @@
       <p class="art-caption"><strong data-i18n="hero.art.tag">Why the name</strong><span data-i18n="hero.art.caption">A wick lets a large body of wax burn: the big MoEs stream from the SSD, the dense and multimedia models stay resident, and only a few gigabytes cross the bus for each token.</span></p>
 
       <div class="stats">
-        <div class="stat"><div class="value">9</div><div class="label" data-i18n="stat1">checkpoints supported end to end</div></div>
-        <div class="stat"><div class="value long">18–475 GiB</div><div class="label" data-i18n="stat2">of weights, streamed or resident</div></div>
-        <div class="stat"><div class="value">5</div><div class="label" data-i18n="stat6">modalities: text · image · video · music · speech</div></div>
+        <div class="stat"><div class="value">10</div><div class="label" data-i18n="stat1">checkpoints: 6 text/multimodal + 4 generation/speech</div></div>
+        <div class="stat"><div class="value long">18–475 GiB</div><div class="label" data-i18n="stat2">published weight sizes, streamed or resident</div></div>
+        <div class="stat"><div class="value">5</div><div class="label" data-i18n="stat6">modalities: text · image · video · music · speech/audio</div></div>
         <div class="stat"><div class="value">80%</div><div class="label" data-i18n="stat3">RAM ceiling, wired, swap stays flat</div></div>
-        <div class="stat"><div class="value">500K</div><div class="label" data-i18n="stat4">maximum context</div></div>
+        <div class="stat"><div class="value">500K</div><div class="label" data-i18n="stat4">launch context for text/multimodal models</div></div>
       </div>
     </div>
   </section>
@@ -123,19 +123,21 @@
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.arch.eyebrow">Under the hood</p>
         <h2 data-i18n="s.arch">How a request flows</h2>
-        <p data-i18n="s.arch.sub">One server, one resident checkpoint at a time, hot-switched across text and four generation pipelines. Generation is single-slot; everything else is served concurrently so a long job stays watchable.</p>
+        <p data-i18n="s.arch.sub">One server, one resident checkpoint at a time, hot-switched across six text/multimodal backends and four generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.</p>
       </div>
       <div class="card arch">
         <div class="arch-flow">
           <div class="arch-box" data-i18n="arch.client">Client — curl, coding agent, desktop chat app, built-in console</div>
           <div class="arch-arrow"></div>
-          <div class="arch-box accent">HTTP :8001 · server.c<small data-i18n="arch.queue">single-slot generation queue, arrival order</small></div>
+          <div class="arch-box accent">HTTP :8001 · server.c<small data-i18n="arch.queue">single-slot text generation queue, arrival order</small></div>
           <div class="arch-arrow"></div>
           <div class="arch-backends">
             <div class="backend"><b>GLM-5.3-Flash</b><span>spine.c · attention.c<br>moe.c · pfx.c</span></div>
             <div class="backend"><b>DeepSeek-V4.1</b><span>ds_model.c · ds_ops.c<br>ds_quant.c</span></div>
             <div class="backend"><b>MiniMax-M3.1</b><span>mm_model.c<br>mm_prompt.c</span></div>
-            <div class="backend"><b>Qwen3.5-9B · Inkling-2-Mini</b><span>q35_gpu.m · ik.c<br>ik_engine.c · ik_vision.c</span></div>
+            <div class="backend"><b>Qwen3.5-9B</b><span>q35_gpu.m · q35_engine.c<br>q35_prompt.c</span></div>
+            <div class="backend"><b>Inkling-2-Mini</b><span>ik.c · ik_engine.c<br>ik_vision.c · ik_prompt.c</span></div>
+            <div class="backend"><b>WeMM-Video-35BA3B</b><span>wemm_model.c · wemm_engine.c<br>vision · audio · native video</span></div>
             <div class="backend"><b>MiniMax-H3-Image</b><span>h3.c · text encode<br>50-layer DiT → tiled VAE</span></div>
             <div class="backend"><b>MiniMax-H3</b><span>h3v.c · Ref2VA DiT<br>video VAE + audio VAE → mp4</span></div>
             <div class="backend"><b>MiniMax-Music3</b><span>music.c · global LM → RVQ<br>flow DiT → Flow-VAE → WAV</span></div>
@@ -146,9 +148,9 @@
           <div><code>/v1/systemone</code> → <span data-i18n="arch.side1">jev.c · one prefill, read the distribution</span></div>
           <div><code>/v1/metrics</code> · <code>/v1/models</code> · <code>/v1/config</code> → <span data-i18n="arch.side2">answered while the slot is busy</span></div>
           <div><code>/v1/hub/*</code> → <span data-i18n="arch.side3">hub.c · download jobs and the model catalog</span></div>
-          <div><code>/v1/images/*</code> · <code>/v1/videos</code> → <span data-i18n="arch.side5">image and video jobs, on-demand pipeline switch</span></div>
-          <div><code>/v1/generate</code> · <code>/v1/realtime</code> → <span data-i18n="arch.side6">music jobs and full-duplex speech over WebSocket</span></div>
-          <div><code>/</code> → <span data-i18n="arch.side4">embedded console, H5 apps, local models</span></div>
+          <div><code>/v1/images/*</code> · <code>/v1/videos</code> → <span data-i18n="arch.side5">synchronous image render + async video jobs</span></div>
+          <div><code>/v1/generate</code> · <code>/v1/realtime</code> → <span data-i18n="arch.side6">async music jobs + WebSocket full-duplex speech</span></div>
+          <div><code>/</code> → <span data-i18n="arch.side4">embedded console, five H5 apps, local models</span></div>
         </div>
         <div class="arch-state">
           <h4 data-i18n="arch.state.title">State on this machine</h4>
@@ -159,7 +161,7 @@
             <div><b data-i18n="arch.state4.t">Compute</b><span data-i18n="arch.state4">pool.c (NEON threads) or metal.c (zero-copy arena)</span></div>
           </div>
         </div>
-        <p class="arch-note" data-i18n="arch.note">C11 plus three Objective-C files — two Metal bridges (metal_objc.m, q35_gpu.m) and a QR encoder. It links only macOS system frameworks — Accelerate, Metal, CoreImage, ImageIO, CoreGraphics — and the system sqlite3. No Python, no BLAS, no runtime conversion step. One binary, four subcommands: setup, run, serve, doctor.</p>
+        <p class="arch-note" data-i18n="arch.note">C11 plus seven Objective-C files for Metal, native media decode, MP4 muxing and QR encoding. It links only macOS system frameworks — Accelerate, Metal, CoreImage, ImageIO, CoreGraphics — and the system sqlite3. No Python, no BLAS, no runtime conversion step. One binary, four subcommands: setup, run, serve, doctor.</p>
       </div>
     </div>
   </section>
@@ -191,28 +193,34 @@
           <code>/v1/systemone</code>
         </div>
         <div class="card api-kind">
+          <span class="kind-tag">WeMM</span>
+          <h3 data-i18n="k8.title">Multimodal understanding</h3>
+          <p data-i18n="k8.body">WeMM accepts inline image, audio and video through Chat Completions, Responses, Messages and System One. Media stays ordered; output remains text or SSE.</p>
+          <code>/v1/chat/completions · /v1/responses<br>/v1/messages · /v1/systemone</code>
+        </div>
+        <div class="card api-kind">
           <span class="kind-tag">Image</span>
           <h3 data-i18n="k4.title">Image generation &amp; editing</h3>
-          <p data-i18n="k4.body">Text-to-image and reference-guided editing on the OpenAI image schema. Tiled VAE decoding keeps large canvases within memory.</p>
-          <code>/v1/images/generations · /v1/images/edits</code>
+          <p data-i18n="k4.body">An OpenAI-shaped image subset with synchronous HTTP 200 responses, up to 16 reference images and a separate live progress endpoint.</p>
+          <code>/v1/images/generations · /v1/images/edits<br>/v1/images/progress</code>
         </div>
         <div class="card api-kind">
           <span class="kind-tag">Video</span>
           <h3 data-i18n="k5.title">Video jobs</h3>
-          <p data-i18n="k5.body">Asynchronous text- and reference-image-to-video. Poll the job for progress, then download the muxed mp4 with audio.</p>
-          <code>/v1/videos · /v1/videos/{id} · /content</code>
+          <p data-i18n="k5.body">Asynchronous text- and reference-image-to-video. List jobs, poll progress, then download the muxed mp4 with audio.</p>
+          <code>/v1/videos · /v1/videos/{id}<br>/v1/videos/{id}/content</code>
         </div>
         <div class="card api-kind">
           <span class="kind-tag">Music</span>
           <h3 data-i18n="k6.title">Music generation</h3>
-          <p data-i18n="k6.body">Structured-caption text-to-music and reference-latent cover, returned as a 32 kHz stereo WAV through an async job.</p>
-          <code>/v1/generate · /v1/generate/{id}/content</code>
+          <p data-i18n="k6.body">Structured-caption text-to-music and reference cover through async jobs, returned as 32 kHz stereo WAV. One music job runs at a time.</p>
+          <code>/v1/generate · /v1/generate/{id}<br>/v1/generate/{id}/content</code>
         </div>
         <div class="card api-kind">
           <span class="kind-tag">Speech</span>
           <h3 data-i18n="k7.title">Full-duplex speech</h3>
-          <p data-i18n="k7.body">WebSocket realtime: the model hears and speaks in the same turn, with endpointing VAD and streaming audio.</p>
-          <code>/v1/realtime (WebSocket)</code>
+          <p data-i18n="k7.body">WebSocket realtime: the model hears and speaks in the same turn, with VAD endpointing, streaming audio and aggregate stats.</p>
+          <code>/v1/realtime (WebSocket Upgrade)<br>/v1/realtime/stats</code>
         </div>
       </div>
       <div class="api-tools">
@@ -235,16 +243,24 @@
         <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/logs/stream</span><p data-i18n="a8">follow this process's stdout and stderr</p></div></div>
         <div class="api-row"><div><span class="method post">POST</span> <span class="api-path">/v1/auth/login</span><p data-i18n="a9">password → Bearer token and HttpOnly session cookie</p></div></div>
         <div class="api-row"><div><span class="method put">PUT</span> <span class="api-path">/v1/apps/&lt;id&gt;/state</span><p data-i18n="a10">per-app sqlite storage that survives a cleared browser</p></div></div>
-        <div class="api-row"><div><span class="method post">POST</span> <span class="api-path">/v1/images/generations</span><p data-i18n="a13">text-to-image on the OpenAI image schema; tiled VAE decode</p></div></div>
-        <div class="api-row"><div><span class="method post">POST</span> <span class="api-path">/v1/images/edits</span><p data-i18n="a14">reference-guided image editing; multiple input images</p></div></div>
-        <div class="api-row"><div><span class="method post">POST</span> <span class="api-path">/v1/videos</span><p data-i18n="a15">async text / reference-to-video job; poll GET /v1/videos/{id}</p></div></div>
-        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/videos/{id}/content</span><p data-i18n="a16">download the finished mp4 with muxed audio</p></div></div>
+        <div class="api-row"><div><span class="method post">POST</span> <span class="api-path">/v1/images/generations</span><p data-i18n="a13">synchronous text-to-image on the OpenAI image schema; b64_json out</p></div></div>
+        <div class="api-row"><div><span class="method post">POST</span> <span class="api-path">/v1/images/edits</span><p data-i18n="a14">synchronous reference-guided image editing; up to 16 input images</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/images/progress</span><p data-i18n="a20">live render phase and DiT step, served without joining the generation slot</p></div></div>
+        <div class="api-row"><div><span class="method post">POST</span> <span class="api-path">/v1/videos</span><p data-i18n="a15">async text / reference-to-video job; returns 202 with a job id</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/videos</span><p data-i18n="a21">list local video jobs</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/videos/{id}</span><p data-i18n="a22">job status, progress, stage and timing details</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/videos/{id}/content</span><p data-i18n="a16">download the finished mp4 with muxed audio; 409 while not ready</p></div></div>
         <div class="api-row"><div><span class="method post">POST</span> <span class="api-path">/v1/generate</span><p data-i18n="a17">async text-to-music / cover job; 32 kHz stereo WAV out</p></div></div>
-        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/generate/{id}/content</span><p data-i18n="a18">download the generated WAV</p></div></div>
-        <div class="api-row"><div><span class="method ws">WS</span> <span class="api-path">/v1/realtime</span><p data-i18n="a19">full-duplex speech over WebSocket with VAD endpointing</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/generate</span><p data-i18n="a23">list local music jobs</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/generate/{id}</span><p data-i18n="a24">detailed music job, phase history, timing and content URL</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/generate/{id}/content</span><p data-i18n="a18">download the generated WAV; 409 while not ready</p></div></div>
+        <div class="api-row"><div><span class="method post">POST</span> <span class="api-path">/v1/generate/upload-cover</span><p data-i18n="a25">cover alias accepting inline WAV or a completed local task</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/generate/record-generation?id=…</span><p data-i18n="a26">Suno-style polling envelope for the same local job</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/realtime</span><p data-i18n="a19">WebSocket Upgrade for full-duplex PCM16 speech with VAD endpointing</p></div></div>
+        <div class="api-row"><div><span class="method">GET</span> <span class="api-path">/v1/realtime/stats</span><p data-i18n="a27">aggregate sessions, turns, stage timings and audio counters</p></div></div>
       </div>
       <p class="api-empty" id="api-empty" hidden data-i18n="api.search.empty">No endpoint matches that filter.</p>
-      <p class="note" data-i18n="api.note">Generation is single-slot and requests queue in arrival order. Metrics, the model library, the log stream and the console stay answerable while a long prefill runs — that is what makes watching it possible at all.</p>
+      <p class="note" data-i18n="api.note">Text generation is single-slot and queues in arrival order. Images render synchronously while progress is served separately; video and music use async jobs, and a second concurrent music submission returns 429. Metrics, model, log and console endpoints stay answerable throughout.</p>
     </div>
   </section>
   <!-- ===== models ===== -->
@@ -252,14 +268,14 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.models.eyebrow">Checkpoints</p>
-        <h2 data-i18n="s.models">Nine models across five modalities</h2>
-        <p data-i18n="s.models.sub">Not a closed list by design — but every checkpoint needs its own loader, quantizer, prompt renderer and kernels. Decode figures are measured on an M3 Max with 128 GiB and the Metal backend.</p>
+        <h2 data-i18n="s.models">Ten models across five modalities</h2>
+        <p data-i18n="s.models.sub">Six text/multimodal models plus image, video, music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.</p>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr>
             <th data-i18n="th.model">Model</th><th data-i18n="th.disk">On disk</th><th data-i18n="th.shape">Shape</th>
-            <th data-i18n="th.ctx">Context</th><th data-i18n="th.decode">Decode</th>
+            <th data-i18n="th.ctx">Context</th><th data-i18n="th.decode">Performance</th>
           </tr></thead>
           <tbody>
             <tr>
@@ -267,14 +283,14 @@
               <td data-i18n-label="th.disk">≈306 GiB<span class="sub" data-i18n="m1.disk">62 shards</span></td>
               <td data-i18n-label="th.shape" data-i18n="m1.shape">45 layers · 288 experts · top-8 · FP8-E4M3</td>
               <td data-i18n-label="th.ctx">500K</td>
-              <td data-i18n-label="th.decode" data-i18n="m1.decode">3.6 tok/s resident</td>
+              <td data-i18n-label="th.decode" data-i18n="m1.decode">3.63 tok/s resident</td>
             </tr>
             <tr>
               <td data-i18n-label="th.model"><b>DeepSeek-V4.1-Flash-1017</b><span class="sub" data-i18n="m2.sub">largest one that still fits a laptop</span></td>
               <td data-i18n-label="th.disk">≈475 GiB<span class="sub" data-i18n="m2.disk">48 shards</span></td>
               <td data-i18n-label="th.shape" data-i18n="m2.shape">40 layers · 384 experts · top-6 · MLA + FP4</td>
               <td data-i18n-label="th.ctx">500K</td>
-              <td data-i18n-label="th.decode">2.8 tok/s</td>
+              <td data-i18n-label="th.decode" data-i18n="m2.decode">2.78 tok/s</td>
             </tr>
             <tr>
               <td data-i18n-label="th.model"><b>MiniMax-M3.1-Flash</b><span class="sub" data-i18n="m3.sub">smallest footprint of the three MoEs</span></td>
@@ -294,8 +310,15 @@
               <td data-i18n-label="th.model"><b>Inkling-2-Mini</b><span class="sub" data-i18n="m5.sub">text + image understanding</span></td>
               <td data-i18n-label="th.disk">≈18.18 GiB<span class="sub" data-i18n="m5.disk">1 shard</span></td>
               <td data-i18n-label="th.shape" data-i18n="m5.shape">24 stored layers, loop core ×3 · 128 experts top-8 · vision tower</td>
-              <td data-i18n-label="th.ctx">32K</td>
+              <td data-i18n-label="th.ctx">500K</td>
               <td data-i18n-label="th.decode" data-i18n="m5.decode">8.5–9.4 tok/s text</td>
+            </tr>
+            <tr>
+              <td data-i18n-label="th.model"><b>WeMM-Video-35BA3B</b><span class="sub" data-i18n="m10.sub">text + image + audio + video understanding</span></td>
+              <td data-i18n-label="th.disk">≈67.39 GiB<span class="sub" data-i18n="m10.disk">17 shards · full BF16</span></td>
+              <td data-i18n-label="th.shape" data-i18n="m10.shape">40 layers · 256 experts top-8 · 27-layer ViT · Whisper + Q-Former</td>
+              <td data-i18n-label="th.ctx">500K</td>
+              <td data-i18n-label="th.decode" data-i18n="m10.decode">17.30 tok/s grouped decode</td>
             </tr>
             <tr>
               <td data-i18n-label="th.model"><b>MiniMax-H3-Image</b><span class="sub" data-i18n="m6.sub">text-to-image &amp; editing</span></td>
@@ -306,29 +329,42 @@
             </tr>
             <tr>
               <td data-i18n-label="th.model"><b>MiniMax-H3</b><span class="sub" data-i18n="m7.sub">text / reference-to-video</span></td>
-              <td data-i18n-label="th.disk">≈72 GiB<span class="sub" data-i18n="m7.disk">Ref2VA subset</span></td>
+              <td data-i18n-label="th.disk">≈72 GiB<span class="sub" data-i18n="m7.disk">Ref2VA resident subset</span></td>
               <td data-i18n-label="th.shape" data-i18n="m7.shape">50-layer DiT (hidden 5376, 24 video latents) → tiled VAE + audio VAE</td>
               <td data-i18n-label="th.ctx" data-i18n="m7.ctx">≤2560 px</td>
-              <td data-i18n-label="th.decode" data-i18n="m7.decode">36 min / 256² 30 steps</td>
+              <td data-i18n-label="th.decode" data-i18n="m7.decode">≈2126 s / 256² 30 steps</td>
             </tr>
             <tr>
               <td data-i18n-label="th.model"><b>MiniMax-Music3</b><span class="sub" data-i18n="m8.sub">text-to-music &amp; cover</span></td>
-              <td data-i18n-label="th.disk">≈27 GiB<span class="sub" data-i18n="m8.disk">wired</span></td>
+              <td data-i18n-label="th.disk">≈27.01 GiB<span class="sub" data-i18n="m8.disk">wired subset</span></td>
               <td data-i18n-label="th.shape" data-i18n="m8.shape">Qwen3 global LM → RVQ depth → flow DiT → Flow-VAE</td>
-              <td data-i18n-label="th.ctx" data-i18n="m8.ctx">30 s default</td>
-              <td data-i18n-label="th.decode" data-i18n="m8.decode">28.6 s / 1 s 2 steps</td>
+              <td data-i18n-label="th.ctx" data-i18n="m8.ctx">20 s default</td>
+              <td data-i18n-label="th.decode" data-i18n="m8.decode">25.63 s / 1 s 2 steps</td>
             </tr>
             <tr>
               <td data-i18n-label="th.model"><b>Sophon-Realtime-32B-Tag</b><span class="sub" data-i18n="m9.sub">full-duplex speech</span></td>
               <td data-i18n-label="th.disk">≈42 GiB<span class="sub" data-i18n="m9.disk">wired</span></td>
               <td data-i18n-label="th.shape" data-i18n="m9.shape">64-layer FP8 thinker → talker → flow + HiFT, 24 kHz</td>
               <td data-i18n-label="th.ctx" data-i18n="m9.ctx">full duplex</td>
-              <td data-i18n-label="th.decode" data-i18n="m9.decode">13.2 s / warm turn</td>
+              <td data-i18n-label="th.decode" data-i18n="m9.decode">13.22 s / warm turn</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="note" data-i18n="models.note">Context is not free: at 500K positions the KV cache, the resident spine and the expert bank all draw from the same 80% RAM ceiling. Every figure on this page is measured, not assumed.</p>
+      <div class="perf-panel">
+        <div class="perf-heading">
+          <h3 data-i18n="perf.title">Latest measured · WeMM-Video-35BA3B</h3>
+          <span data-i18n="perf.env">M3 Max · 128 GiB · Metal</span>
+        </div>
+        <div class="perf-grid">
+          <div><b>54.70 s</b><span data-i18n="perf.image">image Chat request</span></div>
+          <div><b>198.38 s</b><span data-i18n="perf.audio">audio Messages request</span></div>
+          <div><b>168.85 s</b><span data-i18n="perf.video">video Chat request</span></div>
+          <div><b>17.30</b><span data-i18n="perf.decode">tok/s grouped decode</span></div>
+        </div>
+        <p data-i18n="perf.note">Individual full-chain requests, not broad averages or target rates. Mixed image + audio + video input is also supported.</p>
+      </div>
+      <p class="note" data-i18n="models.note">Context is not free: KV cache, resident weights and expert banks all draw from the same 80% RAM ceiling. Figures span dated runs and configurations. H3's 72 GiB and Music3's 27.01 GiB are resident/wired subsets; the 1-second, 2-step music figure is a smoke benchmark, while production defaults to 20 seconds and 30 steps.</p>
 
     </div>
   </section>
@@ -337,8 +373,8 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.quick.eyebrow">Get it running</p>
-        <h2 data-i18n="s.quick">Three steps to a local API</h2>
-        <p data-i18n="s.quick.sub">No Python, no conversion, no package manager. The commands below are the same ones the README uses.</p>
+        <h2 data-i18n="s.quick">Four steps to a local API</h2>
+        <p data-i18n="s.quick.sub">No Python, no conversion, no package manager. Build once, download a checkpoint, then start the text, image, video, music and speech pipelines together.</p>
       </div>
       <div class="steps">
         <div class="card step">
@@ -347,14 +383,19 @@
           <pre data-i18n="q1.code"></pre>
         </div>
         <div class="card step">
-          <h3 data-i18n="q2.title">2 · Start the server</h3>
-          <p data-i18n="q2.note">start.sh turns on the prefix cache, the web console, LAN sharing and a password in one command. Switching models later needs no restart: POST /v1/models/switch.</p>
+          <h3 data-i18n="q2.title">2 · Download a checkpoint</h3>
+          <p data-i18n="q2.note">The example downloads WeMM-Video-35BA3B for text, image, audio and video understanding. Other checkpoints use the same downloader.</p>
           <pre data-i18n="q2.code"></pre>
         </div>
         <div class="card step">
-          <h3 data-i18n="q3.title">3 · Send a request</h3>
-          <p data-i18n="q3.note">The example names glm-5.3-flash; GET /v1/models lists the id of whatever checkpoint is currently resident. Any OpenAI-compatible client works.</p>
+          <h3 data-i18n="q3.title">3 · Start the server</h3>
+          <p data-i18n="q3.note">start.sh serves :8001 with a 500K context and registers realtime speech, image, video and music pipelines. Direct `./cwick serve` defaults to :8000.</p>
           <pre data-i18n="q3.code"></pre>
+        </div>
+        <div class="card step">
+          <h3 data-i18n="q4.title">4 · Send a request</h3>
+          <p data-i18n="q4.note">GET /v1/models lists the resident checkpoint id. The same OpenAI-compatible client can switch to image, video, music or speech endpoints.</p>
+          <pre data-i18n="q4.code"></pre>
         </div>
       </div>
     </div>
@@ -365,7 +406,7 @@
 <footer>
   <div class="wrap footer-inner">
     <div class="footer-brand"><img src="logo-mark.jpg" alt="Landapi" data-i18n-alt="brand.alt"> Landapi</div>
-    <div class="footer-line" data-i18n="footer.line">cwick — a complete, never-pruned model on one Apple Silicon Mac.</div>
+    <div class="footer-line" data-i18n="footer.line">cwick — complete, never-pruned text, multimodal and generative models on one Apple Silicon Mac.</div>
     <div class="footer-links">
       <a href="https://github.com/landpai/cwick" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
       <a href="https://github.com/landpai/cwick" target="_blank" rel="noopener noreferrer" data-i18n="footer.license">MIT License</a>
@@ -397,8 +438,8 @@
 
   var I18N = {
     en: {
-      "doc.title": `cwick | Run the whole model · Landapi`,
-      "meta.desc": `cwick by Landapi — a pure-C on-device engine for complete GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017 and MiniMax-M3.1-Flash checkpoints on Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs.`,
+      "doc.title": `cwick | Run high-precision models on-device · Landapi`,
+      "meta.desc": `cwick by Landapi — a pure-C on-device engine for ten complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
       "skip": `Skip to content`,
       "brand.alt": `Landapi logo`,
       "brand.sub": `On-device AI`,
@@ -407,8 +448,8 @@
       "tab.count": `1 product`,
 
       "hero.eyebrow": `Pure C · on-device inference engine`,
-      "hero.lead": `Run the whole model, not a smaller one.`,
-      "hero.desc": `A pure-C on-device inference engine running complete, never-pruned checkpoints across text, image, video, music and speech — GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Qwen3.5-9B, Inkling-2-Mini, MiniMax-H3-Image, MiniMax-H3, MiniMax-Music3 and Sophon-Realtime-32B-Tag — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic-, Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
+      "hero.lead": `Run high-precision models on-device.`,
+      "hero.desc": `A pure-C on-device inference engine running ten complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Inkling-2-Mini and WeMM-Video-35BA3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
       "hero.cta.github": `View on GitHub`,
       "hero.cta.local": `Quick start`,
       "hero.art.alt": `Landapi cwick emblem`,
@@ -416,25 +457,25 @@
       "hero.chip.ceiling": `RAM ceiling`,
       "hero.art.tag": `Why the name`,
       "hero.art.caption": `A wick lets a large body of wax burn: the big MoEs stream from the SSD, the dense and multimedia models stay resident, and only a few gigabytes cross the bus for each token.`,
-      "stat1": `checkpoints supported end to end`,
-      "stat2": `of weights, streamed or resident`,
+      "stat1": `checkpoints: 6 text/multimodal + 4 generation/speech`,
+      "stat2": `published weight sizes, streamed or resident`,
       "stat3": `RAM ceiling, wired, swap stays flat`,
-      "stat4": `maximum context`,
+      "stat4": `launch context for text/multimodal models`,
       "stat5": `API dialects: chat · responses · messages`,
-      "stat6": `modalities: text · image · video · music · speech`,
+      "stat6": `modalities: text · image · video · music · speech/audio`,
 
 
       "s.arch.eyebrow": `Under the hood`,
       "s.arch": `How a request flows`,
-      "s.arch.sub": `One server, one resident checkpoint at a time, hot-switched across text and four generation pipelines. Generation is single-slot; everything else is served concurrently so a long job stays watchable.`,
+      "s.arch.sub": `One server, one resident checkpoint at a time, hot-switched across six text/multimodal backends and four generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.`,
       "arch.client": `Client — curl, coding agent, desktop chat app, built-in console`,
-      "arch.queue": `single-slot generation queue, arrival order`,
+      "arch.queue": `single-slot text generation queue, arrival order`,
       "arch.side1": `jev.c · one prefill, read the distribution`,
       "arch.side2": `answered while the slot is busy`,
       "arch.side3": `hub.c · download jobs and the model catalog`,
-      "arch.side4": `embedded console, two H5 apps, local models`,
-      "arch.side5": `image and video jobs, on-demand pipeline switch`,
-      "arch.side6": `music jobs and full-duplex speech over WebSocket`,
+      "arch.side4": `embedded console, five H5 apps, local models`,
+      "arch.side5": `synchronous image render + async video jobs`,
+      "arch.side6": `async music jobs + WebSocket full-duplex speech`,
       "arch.state.title": `State on this machine`,
       "arch.state1.t": `Resident`,
       "arch.state1": `bf16 spine + KV cache + indexer pools, wired`,
@@ -444,24 +485,25 @@
       "arch.state3": `pfx.c checkpoints under --prefix-cache-dir`,
       "arch.state4.t": `Compute`,
       "arch.state4": `pool.c (NEON threads) or metal.c (zero-copy arena)`,
-      "arch.note": `C11 plus three Objective-C files — two Metal bridges (metal_objc.m, q35_gpu.m) and a QR encoder. It links only macOS system frameworks — Accelerate, Metal, CoreImage, ImageIO, CoreGraphics — and the system sqlite3. No Python, no BLAS, no runtime conversion step. One binary, four subcommands: setup, run, serve, doctor.`,
+      "arch.note": `C11 plus seven Objective-C files for Metal, native media decode, MP4 muxing and QR encoding. It links only macOS system frameworks — Accelerate, Metal, CoreImage, ImageIO, CoreGraphics — and the system sqlite3. No Python, no BLAS, no runtime conversion step. One binary, four subcommands: setup, run, serve, doctor.`,
 
       "s.models.eyebrow": `Checkpoints`,
-      "s.models": `Nine models across five modalities`,
-      "s.models.sub": `Not a closed list by design — but every checkpoint needs its own loader, quantizer, prompt renderer and kernels. Text figures are decode rates; generative pipelines are timed per output. All measured on an M3 Max with 128 GiB and the Metal backend.`,
+      "s.models": `Ten models across five modalities`,
+      "s.models.sub": `Six text/multimodal models plus image, video, music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.`,
       "th.model": `Model`,
       "th.disk": `On disk`,
       "th.shape": `Shape`,
       "th.ctx": `Context`,
-      "th.decode": `Decode`,
+      "th.decode": `Performance`,
       "m1.sub": `≈320B parameters · the original model`,
       "m1.disk": `62 shards`,
       "m1.shape": `45 layers · 288 experts · top-8 · FP8-E4M3`,
-      "m1.decode": `3.6 tok/s resident`,
+      "m1.decode": `3.63 tok/s resident`,
       "m2.sub": `largest one that still fits a laptop`,
       "m2.disk": `48 shards`,
       "m2.shape": `40 layers · 384 experts · top-6 · MLA + FP4`,
-      "m3.sub": `smallest footprint of the three MoEs`,
+      "m2.decode": `2.78 tok/s`,
+      "m3.sub": `smallest footprint of the MoE models`,
       "m3.disk": `48 shards`,
       "m3.shape": `60 layers (3 dense) · 128 experts · top-4 · NVFP4`,
       "m4.sub": `dense, held wholly in RAM`,
@@ -472,42 +514,56 @@
       "m5.disk": `1 shard`,
       "m5.shape": `24 stored layers, loop core run 3× · 128 experts top-8 · vision tower`,
       "m5.decode": `8.5–9.4 tok/s text`,
+      "m10.sub": `text + image + audio + video understanding`,
+      "m10.disk": `17 shards · full BF16`,
+      "m10.shape": `40 layers · 256 experts top-8 · 27-layer ViT · Whisper + Q-Former`,
+      "m10.decode": `17.30 tok/s grouped decode`,
       "m6.sub": `text-to-image & editing`,
       "m6.disk": `two trees`,
       "m6.shape": `Qwen3-VL conditioner → 50-layer DiT → tiled ViT VAE`,
       "m6.ctx": `2048² canvas`,
       "m6.decode": `535.6 s / image`,
       "m7.sub": `text / reference-to-video`,
-      "m7.disk": `Ref2VA subset`,
+      "m7.disk": `Ref2VA resident subset`,
       "m7.shape": `50-layer DiT (hidden 5376, 24 video latents) → tiled VAE + audio VAE`,
       "m7.ctx": `up to 2560 px`,
-      "m7.decode": `36 min / 256² 30 steps`,
+      "m7.decode": `≈2126 s / 256² 30 steps`,
       "m8.sub": `text-to-music & cover`,
-      "m8.disk": `wired`,
+      "m8.disk": `wired subset`,
       "m8.shape": `Qwen3 global LM → RVQ depth → flow DiT → Flow-VAE`,
-      "m8.ctx": `30 s default`,
-      "m8.decode": `28.6 s / 1 s 2 steps`,
+      "m8.ctx": `20 s default`,
+      "m8.decode": `25.63 s / 1 s 2 steps`,
       "m9.sub": `full-duplex speech`,
       "m9.disk": `wired`,
       "m9.shape": `64-layer FP8 thinker → talker → flow + HiFT, 24 kHz`,
       "m9.ctx": `full duplex`,
-      "m9.decode": `13.2 s / warm turn`,
-      "models.note": `Context is not free: at 500K positions the KV cache, the resident spine and the expert bank all draw from the same 80% RAM ceiling. Every figure on this page is measured, not assumed.`,
+      "m9.decode": `13.22 s / warm turn`,
+      "perf.title": `Latest measured · WeMM-Video-35BA3B`,
+      "perf.env": `M3 Max · 128 GiB · Metal`,
+      "perf.image": `image Chat request`,
+      "perf.audio": `audio Messages request`,
+      "perf.video": `video Chat request`,
+      "perf.decode": `tok/s grouped decode`,
+      "perf.note": `Individual full-chain requests, not broad averages or target rates. Mixed image + audio + video input is also supported.`,
+      "models.note": `Context is not free: KV cache, resident weights and expert banks all draw from the same 80% RAM ceiling. Figures span dated runs and configurations. H3's 72 GiB and Music3's 27.01 GiB are resident/wired subsets; the 1-second, 2-step music figure is a smoke benchmark, while production defaults to 20 seconds and 30 steps.`,
 
 
 
       "s.quick.eyebrow": `Get it running`,
-      "s.quick": `Three steps to a local API`,
-      "s.quick.sub": `No Python, no conversion, no package manager. The commands below are the same ones the README uses.`,
+      "s.quick": `Four steps to a local API`,
+      "s.quick.sub": `No Python, no conversion, no package manager. Build once, download a checkpoint, then start the text, image, video, music and speech pipelines together.`,
       "q1.title": `1 · Clone and build`,
       "q1.note": `macOS on Apple Silicon and clang are the only prerequisites.`,
       "q1.code": `<span class="cmd">git clone</span> https://github.com/landpai/cwick.git\n<span class="cmd">cd</span> cwick\n<span class="cmd">make</span> &amp;&amp; <span class="cmd">make test</span>          <span class="cm"># builds ./cwick, then runs the verification suite</span>`,
-      "q2.title": `2 · Start the server`,
-      "q2.note": `start.sh turns on the prefix cache, the web console, LAN sharing and a password in one command. Switching models later needs no restart: POST /v1/models/switch.`,
-      "q2.code": `<span class="cmd">sh ./start.sh</span> glm-5.3-flash   <span class="cm"># ≈306 GiB, 500K context, serves :8001</span>\n<span class="cm"># deepSeek-v4.1-flash-1017 · MiniMax-M3.1-Flash also work</span>`,
-      "q3.title": `3 · Send a request`,
-      "q3.note": `The example names glm-5.3-flash; GET /v1/models lists the id of whatever checkpoint is currently resident. Any OpenAI-compatible client works.`,
-      "q3.code": `TOKEN=$(\<span class="cmd">curl</span> -s localhost:8001/v1/auth/login -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"password":"cwick-local"}'</span> | sed -n <span class="str">'s/.*"token":"\\([^"]*\\)".*/\\1/p'</span>)\n\n<span class="cmd">curl</span> -N localhost:8001/v1/chat/completions \\\n  -H <span class="str">"Authorization: Bearer $TOKEN"</span> -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"model":"glm-5.3-flash","stream":true,"max_tokens":128,</span>\n<span class="str">       "messages":[{"role":"user","content":"Explain MoE routing in one paragraph."}]}'</span>`,
+      "q2.title": `2 · Download a checkpoint`,
+      "q2.note": `The example downloads WeMM-Video-35BA3B for text, image, audio and video understanding. Other checkpoints use the same downloader.`,
+      "q2.code": `<span class="cmd">./download_model.sh</span> tencent/WeMM-Video-35BA3B \\\n  <span class="cmd">-o</span> ./models/tencent/WeMM-Video-35BA3B \\\n  <span class="cmd">--include</span> '*.safetensors' '*.json' <span class="cmd">-j</span> 2`,
+      "q3.title": `3 · Start the server`,
+      "q3.note": `start.sh serves :8001 with a 500K context and registers realtime speech, image, video and music pipelines. Direct ./cwick serve defaults to :8000.`,
+      "q3.code": `<span class="cmd">sh ./start.sh</span> wemm   <span class="cm"># 500K context, serves :8001</span>\n<span class="cm"># aliases: glm · deepseek · minimax · qwen3.5-9b · ik · wemm</span>`,
+      "q4.title": `4 · Send a request`,
+      "q4.note": `GET /v1/models lists the resident checkpoint id. The same OpenAI-compatible client can switch to image, video, music or speech endpoints.`,
+      "q4.code": `TOKEN=$(\<span class="cmd">curl</span> -s localhost:8001/v1/auth/login -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"password":"cwick-local"}'</span> | sed -n <span class="str">'s/.*"token":"\\([^"]*\\)".*/\\1/p'</span>)\n\n<span class="cmd">curl</span> -N localhost:8001/v1/chat/completions \\\n  -H <span class="str">"Authorization: Bearer $TOKEN"</span> -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"model":"WeMM-Video-35BA3B","stream":true,"max_tokens":128,</span>\n<span class="str">       "messages":[{"role":"user","content":"Explain MoE routing in one paragraph."}]}'</span>`,
 
       "s.api.eyebrow": `Interfaces`,
       "s.api": `API surface`,
@@ -524,17 +580,25 @@
       "a10": `per-app sqlite storage that survives a cleared browser`,
       "a11": `validate first, then unload one checkpoint and map another; 409 while generating`,
       "a12": `raw text completion, streaming or not`,
-      "a13": `text-to-image on the OpenAI image schema; tiled VAE decode`,
-      "a14": `reference-guided image editing; multiple input images`,
-      "a15": `async text / reference-to-video job; poll GET /v1/videos/{id}`,
-      "a16": `download the finished mp4 with muxed audio`,
+      "a13": `synchronous text-to-image on the OpenAI image schema; b64_json out`,
+      "a14": `synchronous reference-guided image editing; up to 16 input images`,
+      "a15": `async text / reference-to-video job; returns 202 with a job id`,
+      "a16": `download the finished mp4 with muxed audio; 409 while not ready`,
       "a17": `async text-to-music / cover job; 32 kHz stereo WAV out`,
-      "a18": `download the generated WAV`,
-      "a19": `full-duplex speech over WebSocket with VAD endpointing`,
-      "api.note": `Generation is single-slot and requests queue in arrival order. Metrics, the model library, the log stream and the console stay answerable while a long prefill runs — that is what makes watching it possible at all.`,
+      "a18": `download the generated WAV; 409 while not ready`,
+      "a19": `WebSocket Upgrade for full-duplex PCM16 speech with VAD endpointing`,
+      "a20": `live render phase and DiT step, served without joining the generation slot`,
+      "a21": `list local video jobs`,
+      "a22": `job status, progress, stage and timing details`,
+      "a23": `list local music jobs`,
+      "a24": `detailed music job, phase history, timing and content URL`,
+      "a25": `cover alias accepting inline WAV or a completed local task`,
+      "a26": `Suno-style polling envelope for the same local job`,
+      "a27": `aggregate sessions, turns, stage timings and audio counters`,
+      "api.note": `Text generation is single-slot and queues in arrival order. Images render synchronously while progress is served separately; video and music use async jobs, and a second concurrent music submission returns 429. Metrics, model, log and console endpoints stay answerable throughout.`,
 
 
-      "footer.line": `cwick — a complete, never-pruned model on one Apple Silicon Mac.`,
+      "footer.line": `cwick — complete, never-pruned text, multimodal and generative models on one Apple Silicon Mac.`,
       "footer.github": `GitHub`,
       "footer.license": `MIT License`,
       "footer.top": `Top`,
@@ -557,13 +621,15 @@
       "k3.title": `Systemone decisions`,
       "k3.body": `One prefill reads the answer-position distribution and returns choice, score or noul probabilities — typed decisions without retraining (requires --jev).`,
       "k4.title": `Image generation & editing`,
-      "k4.body": `Text-to-image and reference-guided editing on the OpenAI image schema. Tiled VAE decoding keeps large canvases within memory.`,
+      "k4.body": `An OpenAI-shaped image subset with synchronous HTTP 200 responses, up to 16 reference images and a separate live progress endpoint.`,
       "k5.title": `Video jobs`,
-      "k5.body": `Asynchronous text- and reference-image-to-video. Poll the job for progress, then download the muxed mp4 with audio.`,
+      "k5.body": `Asynchronous text- and reference-image-to-video. List jobs, poll progress, then download the muxed mp4 with audio.`,
       "k6.title": `Music generation`,
-      "k6.body": `Structured-caption text-to-music and reference-latent cover, returned as a 32 kHz stereo WAV through an async job.`,
+      "k6.body": `Structured-caption text-to-music and reference cover through async jobs, returned as 32 kHz stereo WAV. One music job runs at a time.`,
       "k7.title": `Full-duplex speech`,
-      "k7.body": `WebSocket realtime: the model hears and speaks in the same turn, with endpointing VAD and streaming audio.`,
+      "k7.body": `WebSocket realtime: the model hears and speaks in the same turn, with VAD endpointing, streaming audio and aggregate stats.`,
+      "k8.title": `Multimodal understanding`,
+      "k8.body": `WeMM accepts inline image, audio and video through Chat Completions, Responses, Messages and System One. Media stays ordered; output remains text or SSE.`,
       "st.aria": `Sections`,
       "st.overview": `Overview`,
       "st.arch": `Architecture & APIs`,
@@ -582,8 +648,8 @@
     },
 
     zh: {
-      "doc.title": `cwick | 跑完整的大模型 · Landapi`,
-      "meta.desc": `Landapi 旗下 cwick —— 纯 C 端侧推理引擎，在 Apple Silicon Mac 上运行完整的 GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017 与 MiniMax-M3.1-Flash，提供兼容 OpenAI / Anthropic / Systemone 的接口。`,
+      "doc.title": `cwick | 端侧跑高精度大模型 · Landapi`,
+      "meta.desc": `Landapi 旗下 cwick —— 纯 C 端侧推理引擎，在 Apple Silicon Mac 上运行 10 个完整的文本、多模态与生成模型，包括 WeMM-Video-35BA3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
       "skip": `跳到正文`,
       "brand.alt": `Landapi 标志`,
       "brand.sub": `端侧推理`,
@@ -592,8 +658,8 @@
       "tab.count": `1 款产品`,
 
       "hero.eyebrow": `纯 C · 端侧推理引擎`,
-      "hero.lead": `跑完整的大模型，而不是更小的那个。`,
-      "hero.desc": `纯 C 端侧推理引擎，在单台 128 GiB Apple Silicon Mac 上运行完整、未剪枝的文本、图像、视频、音乐与语音模型——GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017、Qwen3.5-9B、Inkling-2-Mini、MiniMax-H3-Image、MiniMax-H3、MiniMax-Music3 与 Sophon-Realtime-32B-Tag，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
+      "hero.lead": `端侧跑高精度大模型`,
+      "hero.desc": `纯 C 端侧推理引擎，在单台 128 GiB Apple Silicon Mac 上运行 10 个完整的文本、图像、音频、视频、音乐与语音模型——包括 GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、Qwen3.5-9B、Inkling-2-Mini 与 WeMM-Video-35BA3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
       "hero.cta.github": `在 GitHub 查看`,
       "hero.cta.local": `快速开始`,
       "hero.art.alt": `Landapi cwick 徽标`,
@@ -601,25 +667,25 @@
       "hero.chip.ceiling": `内存上限`,
       "hero.art.tag": `名字的由来`,
       "hero.art.caption": `灯芯是让一大块蜡持续燃烧的那根细线：大型 MoE 从 SSD 流式读取，稠密模型与多模态模型整份常驻，每个 token 真正过总线的只有几 GB。`,
-      "stat1": `端到端支持的 checkpoint`,
-      "stat2": `权重规模，流式读取或整份常驻`,
+      "stat1": `10 个 checkpoint：6 个文本/多模态 + 4 个生成/语音`,
+      "stat2": `发布权重体积，流式读取或整份常驻`,
       "stat3": `内存上限，wired 且 swap 保持平`,
-      "stat4": `最大上下文`,
+      "stat4": `文本/多模态模型启动上下文`,
       "stat5": `API 方言：chat · responses · messages`,
-      "stat6": `五种模态：文本 · 图像 · 视频 · 音乐 · 语音`,
+      "stat6": `五种模态：文本 · 图像 · 视频 · 音乐 · 语音/音频`,
 
 
       "s.arch.eyebrow": `内部实现`,
       "s.arch": `一次请求怎么走`,
-      "s.arch.sub": `一个服务端，同一时刻只驻留一个模型，在文本与四条生成管线之间按需热切换。生成是单槽的，其余请求并发应答——所以一次很长的任务也能被看着跑完。`,
+      "s.arch.sub": `一个服务端，同一时刻只驻留一个模型，在 6 个文本/多模态后端与 4 条生成或语音管线之间按需热切换。文本生成是单槽的；只读端点与进度查询并发应答，所以长任务也能被看着跑完。`,
       "arch.client": `客户端 —— curl、编程 Agent、桌面聊天应用、内置控制台`,
-      "arch.queue": `单槽生成队列，按到达顺序`,
+      "arch.queue": `单槽文本生成队列，按到达顺序`,
       "arch.side1": `jev.c · 一次 prefill，读答案位置的分布`,
       "arch.side2": `槽位忙时照样应答`,
       "arch.side3": `hub.c · 下载任务与模型目录`,
-      "arch.side4": `内嵌控制台、两个 H5 应用、本地模型`,
-      "arch.side5": `图像与视频任务，按需切换管线`,
-      "arch.side6": `音乐任务与 WebSocket 全双工语音`,
+      "arch.side4": `内嵌控制台、5 个 H5 应用、本地模型`,
+      "arch.side5": `同步图像渲染 + 异步视频任务`,
+      "arch.side6": `异步音乐任务 + WebSocket 全双工语音`,
       "arch.state.title": `这台机器上的状态`,
       "arch.state1.t": `常驻`,
       "arch.state1": `bf16 spine + KV 缓存 + 索引器池，wired`,
@@ -629,24 +695,25 @@
       "arch.state3": `pfx.c 写在 --prefix-cache-dir 的 checkpoint`,
       "arch.state4.t": `计算`,
       "arch.state4": `pool.c（NEON 线程池）或 metal.c（零拷贝 arena）`,
-      "arch.note": `C11，外加三个 Objective-C 文件：两个 Metal 桥（metal_objc.m、q35_gpu.m）与一个二维码编码器。只链接 macOS 系统框架——Accelerate、Metal、CoreImage、ImageIO、CoreGraphics——以及系统自带的 sqlite3。没有 Python、没有 BLAS、没有运行期转换。一个二进制、四个子命令：setup、run、serve、doctor。`,
+      "arch.note": `C11，外加 7 个 Objective-C 文件，用于 Metal、原生媒体解码、MP4 封装与二维码编码。只链接 macOS 系统框架——Accelerate、Metal、CoreImage、ImageIO、CoreGraphics——以及系统自带的 sqlite3。没有 Python、没有 BLAS、没有运行期转换。一个二进制、四个子命令：setup、run、serve、doctor。`,
 
       "s.models.eyebrow": `适配模型`,
-      "s.models": `九大模型，横跨五种模态`,
-      "s.models.sub": `不是设计上封闭的清单——但每个 checkpoint 都要有自己的加载器、反量化、模板渲染与内核。文本模型给的是 decode 速率，生成管线按每次产出计时。全部来自 M3 Max、128 GiB、Metal 后端实测。`,
+      "s.models": `十大模型，横跨五种模态`,
+      "s.models.sub": `6 个文本/多模态模型，加图像、视频、音乐与语音四条管线。文本模型给的是 decode 速率，生成管线按每次产出计时。数据来自不同日期的 M3 Max、128 GiB、Metal 实测，并非同一轮统一重测。`,
       "th.model": `模型`,
       "th.disk": `磁盘占用`,
       "th.shape": `结构`,
       "th.ctx": `上下文`,
-      "th.decode": `decode`,
+      "th.decode": `性能`,
       "m1.sub": `≈320B 参数 · 最初的模型`,
       "m1.disk": `62 分片`,
       "m1.shape": `45 层 · 288 专家 · top-8 · FP8-E4M3`,
-      "m1.decode": `3.6 tok/s（专家常驻）`,
+      "m1.decode": `3.63 tok/s（专家常驻）`,
       "m2.sub": `仍能进笔记本的最大一个`,
       "m2.disk": `48 分片`,
       "m2.shape": `40 层 · 384 专家 · top-6 · MLA + FP4`,
-      "m3.sub": `三个 MoE 里占用最小`,
+      "m2.decode": `2.78 tok/s`,
+      "m3.sub": `MoE 模型里占用最小`,
       "m3.disk": `48 分片`,
       "m3.shape": `60 层（3 层稠密）· 128 专家 · top-4 · NVFP4`,
       "m4.sub": `稠密模型，整份常驻内存`,
@@ -657,42 +724,56 @@
       "m5.disk": `1 分片`,
       "m5.shape": `24 个存储层，核心跑 3 趟 · 128 专家 top-8 · 视觉塔`,
       "m5.decode": `文本 8.5–9.4 tok/s`,
+      "m10.sub": `文本 + 图像 + 音频 + 视频理解`,
+      "m10.disk": `17 分片 · 完整 BF16`,
+      "m10.shape": `40 层 · 256 专家 top-8 · 27 层 ViT · Whisper + Q-Former`,
+      "m10.decode": `分组 decode 17.30 tok/s`,
       "m6.sub": `文生图与图像编辑`,
       "m6.disk": `两棵树`,
       "m6.shape": `Qwen3-VL 条件编码器 → 50 层 DiT → 分块 ViT VAE`,
       "m6.ctx": `2048² 画布`,
       "m6.decode": `535.6 s / 张`,
       "m7.sub": `文生视频 / 参考图生视频`,
-      "m7.disk": `Ref2VA 子集`,
+      "m7.disk": `Ref2VA 常驻子集`,
       "m7.shape": `50 层 DiT（hidden 5376，24 视频 latent）→ 分块 VAE + 音频 VAE`,
       "m7.ctx": `最高 2560 px`,
-      "m7.decode": `256² / 30 步 36 分钟`,
+      "m7.decode": `256² / 30 步 ≈2126 s`,
       "m8.sub": `文生音乐与翻唱`,
-      "m8.disk": `常驻`,
+      "m8.disk": `常驻子集`,
       "m8.shape": `Qwen3 全局 LM → RVQ 深度 → flow DiT → Flow-VAE`,
-      "m8.ctx": `默认 30 秒`,
-      "m8.decode": `1 秒 / 2 步 28.6 s`,
+      "m8.ctx": `默认 20 秒`,
+      "m8.decode": `1 秒 / 2 步 25.63 s`,
       "m9.sub": `全双工语音`,
       "m9.disk": `常驻`,
       "m9.shape": `64 层 FP8 thinker → talker → flow + HiFT，24 kHz`,
       "m9.ctx": `全双工`,
-      "m9.decode": `热回合 13.2 s`,
-      "models.note": `上下文不免费：500K 位置的 KV 缓存、常驻主干与专家库都从同一个 80% 内存上限里出。本页每个数字都是量出来的，不是拍脑袋。`,
+      "m9.decode": `热回合 13.22 s`,
+      "perf.title": `最新实测 · WeMM-Video-35BA3B`,
+      "perf.env": `M3 Max · 128 GiB · Metal`,
+      "perf.image": `图像 Chat 请求`,
+      "perf.audio": `音频 Messages 请求`,
+      "perf.video": `视频 Chat 请求`,
+      "perf.decode": `分组 decode tok/s`,
+      "perf.note": `均为单次完整链路请求，不是宽泛平均值或目标速率。也支持图像、音频、视频混合输入。`,
+      "models.note": `上下文不免费：KV 缓存、常驻权重与专家库都从同一个 80% 内存上限里出。数据跨日期与配置；H3 的 72 GiB、Music3 的 27.01 GiB 是常驻子集，1 秒 / 2 步音乐数据是冒烟基准，生产默认是 20 秒、30 步。`,
 
 
 
       "s.quick.eyebrow": `跑起来`,
-      "s.quick": `三步得到一个本地 API`,
-      "s.quick.sub": `没有 Python、没有转换步骤、没有包管理器。下面的命令与 README 里用的是同一套。`,
+      "s.quick": `四步得到一个本地 API`,
+      "s.quick.sub": `没有 Python、没有转换步骤、没有包管理器。编译一次、下载模型，然后同时启动文本、图像、视频、音乐与语音管线。`,
       "q1.title": `1 · 克隆并构建`,
       "q1.note": `前置条件只有 macOS（Apple Silicon）和 clang。`,
       "q1.code": `<span class="cmd">git clone</span> https://github.com/landpai/cwick.git\n<span class="cmd">cd</span> cwick\n<span class="cmd">make</span> &amp;&amp; <span class="cmd">make test</span>          <span class="cm"># 编译出 ./cwick，再跑验证套件</span>`,
-      "q2.title": `2 · 启动服务`,
-      "q2.note": `start.sh 一条命令打开前缀缓存、web 控制台、局域网分享与密码。之后换模型不需要重启：POST /v1/models/switch。`,
-      "q2.code": `<span class="cmd">sh ./start.sh</span> glm-5.3-flash   <span class="cm"># ≈306 GiB，500K 上下文，服务 :8001</span>\n<span class="cm"># 也可用 deepSeek-v4.1-flash-1017 · MiniMax-M3.1-Flash</span>`,
-      "q3.title": `3 · 发起一次调用`,
-      "q3.note": `示例里写的是 glm-5.3-flash；GET /v1/models 会列出当前常驻 checkpoint 的 id。任何 OpenAI 兼容客户端都能接。`,
-      "q3.code": `TOKEN=$(\<span class="cmd">curl</span> -s localhost:8001/v1/auth/login -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"password":"cwick-local"}'</span> | sed -n <span class="str">'s/.*"token":"\\([^"]*\\)".*/\\1/p'</span>)\n\n<span class="cmd">curl</span> -N localhost:8001/v1/chat/completions \\\n  -H <span class="str">"Authorization: Bearer $TOKEN"</span> -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"model":"glm-5.3-flash","stream":true,"max_tokens":128,</span>\n<span class="str">       "messages":[{"role":"user","content":"Explain MoE routing in one paragraph."}]}'</span>`,
+      "q2.title": `2 · 下载模型`,
+      "q2.note": `示例下载 WeMM-Video-35BA3B，用于文本、图像、音频与视频理解。其他模型也使用同一个下载脚本。`,
+      "q2.code": `<span class="cmd">./download_model.sh</span> tencent/WeMM-Video-35BA3B \\\n  <span class="cmd">-o</span> ./models/tencent/WeMM-Video-35BA3B \\\n  <span class="cmd">--include</span> '*.safetensors' '*.json' <span class="cmd">-j</span> 2`,
+      "q3.title": `3 · 启动服务`,
+      "q3.note": `start.sh 以 500K 上下文服务 :8001，并注册实时语音、图像、视频与音乐管线。直接运行 ./cwick serve 默认端口是 :8000。`,
+      "q3.code": `<span class="cmd">sh ./start.sh</span> wemm   <span class="cm"># 500K 上下文，服务 :8001</span>\n<span class="cm"># 别名：glm · deepseek · minimax · qwen3.5-9b · ik · wemm</span>`,
+      "q4.title": `4 · 发起一次调用`,
+      "q4.note": `GET /v1/models 会列出当前常驻 checkpoint 的 id。同一 OpenAI 兼容客户端也能切换到图像、视频、音乐或语音端点。`,
+      "q4.code": `TOKEN=$(\<span class="cmd">curl</span> -s localhost:8001/v1/auth/login -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"password":"cwick-local"}'</span> | sed -n <span class="str">'s/.*"token":"\\([^"]*\\)".*/\\1/p'</span>)\n\n<span class="cmd">curl</span> -N localhost:8001/v1/chat/completions \\\n  -H <span class="str">"Authorization: Bearer $TOKEN"</span> -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"model":"WeMM-Video-35BA3B","stream":true,"max_tokens":128,</span>\n<span class="str">       "messages":[{"role":"user","content":"Explain MoE routing in one paragraph."}]}'</span>`,
 
       "s.api.eyebrow": `接口`,
       "s.api": `API 一览`,
@@ -709,17 +790,25 @@
       "a10": `每个应用独立的 sqlite 存储，清浏览器数据也不会丢`,
       "a11": `先校验，再卸载一个 checkpoint 并装载另一个；生成中返回 409`,
       "a12": `原始文本补全，支持流式`,
-      "a13": `按 OpenAI 图像协议文生图；分块 VAE 解码`,
-      "a14": `参考图引导的图像编辑，支持多张输入图`,
-      "a15": `异步文生视频 / 参考图生视频任务；轮询 GET /v1/videos/{id}`,
-      "a16": `下载合成好音频的 mp4`,
+      "a13": `按 OpenAI 图像协议同步文生图；返回 b64_json`,
+      "a14": `同步参考图引导编辑，最多 16 张输入图`,
+      "a15": `异步文生视频 / 参考图生视频任务；返回 202 与任务 id`,
+      "a16": `下载合成好音频的 mp4；未完成返回 409`,
       "a17": `异步文生音乐 / 翻唱任务；输出 32 kHz 立体声 WAV`,
-      "a18": `下载生成的 WAV`,
-      "a19": `WebSocket 全双工语音，带 VAD 断点检测`,
-      "api.note": `生成是单槽的，请求按到达顺序排队，每个都会被服务完。metrics、模型库、日志流与控制台在长 prefill 期间照常应答——这正是「能看着它跑完」的前提。`,
+      "a18": `下载生成的 WAV；未完成返回 409`,
+      "a19": `WebSocket Upgrade 全双工 PCM16 语音，带 VAD 断点检测`,
+      "a20": `实时渲染阶段与 DiT 步数，不排生成队列`,
+      "a21": `列出本地视频任务`,
+      "a22": `任务状态、进度、阶段与计时详情`,
+      "a23": `列出本地音乐任务`,
+      "a24": `音乐任务详情、阶段历史、计时与内容地址`,
+      "a25": `翻唱别名，接受内联 WAV 或已完成的本地任务`,
+      "a26": `同一个本地任务的 Suno 风格轮询封装`,
+      "a27": `聚合会话、回合、阶段耗时与音频计数`,
+      "api.note": `文本生成是单槽的，请求按到达顺序排队。图像同步渲染，进度单独查询；视频与音乐使用异步任务，第二个并发音乐提交返回 429。metrics、模型、日志与控制台端点全程保持应答。`,
 
 
-      "footer.line": `cwick —— 在一台 Apple Silicon Mac 上跑完整、未剪枝的大模型。`,
+      "footer.line": `cwick —— 在一台 Apple Silicon Mac 上跑完整、未剪枝的文本、多模态与生成模型。`,
       "footer.github": `GitHub`,
       "footer.license": `MIT 协议`,
       "footer.top": `顶部`,
@@ -742,13 +831,15 @@
       "k3.title": `Systemone 决策接口`,
       "k3.body": `一次 prefill 读取答案位置的分布，返回 choice / score / noul 概率——无需重训即可得到类型化决策（需 --jev）。`,
       "k4.title": `图像生成与编辑`,
-      "k4.body": `按 OpenAI 图像协议做文生图与参考图引导编辑。分块 VAE 解码让大画布也能装进内存。`,
+      "k4.body": `OpenAI 形状的受控子集，同步返回 HTTP 200，最多 16 张参考图，并提供独立实时进度查询。`,
       "k5.title": `视频任务`,
-      "k5.body": `异步的文生视频与参考图生视频。轮询任务进度，再下载带音频的合成 mp4。`,
+      "k5.body": `异步文生视频与参考图生视频。可列出任务、轮询进度，再下载带音频的合成 mp4。`,
       "k6.title": `音乐生成`,
-      "k6.body": `结构化描述文生音乐与参考 latent 翻唱，通过异步任务返回 32 kHz 立体声 WAV。`,
+      "k6.body": `结构化描述文生音乐与参考翻唱，通过异步任务返回 32 kHz 立体声 WAV；同一时刻只运行一个音乐任务。`,
       "k7.title": `全双工语音`,
-      "k7.body": `WebSocket 实时：同一回合里边听边说，带断点检测 VAD 与流式音频。`,
+      "k7.body": `WebSocket 实时：同一回合里边听边说，带 VAD 断点检测、流式音频与聚合统计。`,
+      "k8.title": `多模态理解`,
+      "k8.body": `WeMM 通过 Chat Completions、Responses、Messages 与 System One 接收内联图像、音频和视频；保持媒体顺序，输出仍为文本或 SSE。`,
       "st.aria": `页面分区`,
       "st.overview": `概述`,
       "st.arch": `架构与 API`,

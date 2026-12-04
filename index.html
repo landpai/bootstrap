@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="cwick by Landapi — a pure-C on-device engine for ten complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
+<meta name="description" content="cwick by Landapi — a pure-C on-device engine for eleven complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
 <meta name="theme-color" content="#f4f9fa">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="cwick | Run high-precision models on-device · Landapi">
-<meta property="og:description" content="cwick by Landapi — a pure-C on-device engine for ten complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
+<meta property="og:description" content="cwick by Landapi — a pure-C on-device engine for eleven complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
 <meta property="og:image" content="logo-mark.jpg">
 <meta name="twitter:card" content="summary">
 <title>cwick | Run high-precision models on-device · Landapi</title>
@@ -91,7 +91,7 @@
           <p class="eyebrow" data-i18n="hero.eyebrow">Pure C · on-device inference engine</p>
           <h1>cwick<span class="dot">.</span></h1>
           <p class="hero-lead" data-i18n="hero.lead">Run high-precision models on-device.</p>
-          <p class="hero-desc" data-i18n="hero.desc">A pure-C on-device inference engine running ten complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Inkling-2-Mini and WeMM-Video-35BA3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.</p>
+          <p class="hero-desc" data-i18n="hero.desc">A pure-C on-device inference engine running eleven complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Inkling-2-Mini, WeMM-Video-35BA3B and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/landpai/cwick" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.cta.github">View on GitHub</span> ↗</a>
             <a class="btn btn-ghost" href="#quickstart" data-go="quickstart"><span data-i18n="hero.cta.local">Quick start</span> →</a>
@@ -109,7 +109,7 @@
       <p class="art-caption"><strong data-i18n="hero.art.tag">Why the name</strong><span data-i18n="hero.art.caption">A wick lets a large body of wax burn: the big MoEs stream from the SSD, the dense and multimedia models stay resident, and only a few gigabytes cross the bus for each token.</span></p>
 
       <div class="stats">
-        <div class="stat"><div class="value">10</div><div class="label" data-i18n="stat1">checkpoints: 6 text/multimodal + 4 generation/speech</div></div>
+        <div class="stat"><div class="value">11</div><div class="label" data-i18n="stat1">checkpoints: 6 text/multimodal + 5 generation/speech</div></div>
         <div class="stat"><div class="value long">18–475 GiB</div><div class="label" data-i18n="stat2">published weight sizes, streamed or resident</div></div>
         <div class="stat"><div class="value">5</div><div class="label" data-i18n="stat6">modalities: text · image · video · music · speech/audio</div></div>
         <div class="stat"><div class="value">80%</div><div class="label" data-i18n="stat3">RAM ceiling, wired, swap stays flat</div></div>
@@ -123,7 +123,7 @@
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.arch.eyebrow">Under the hood</p>
         <h2 data-i18n="s.arch">How a request flows</h2>
-        <p data-i18n="s.arch.sub">One server, one resident checkpoint at a time, hot-switched across six text/multimodal backends and four generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.</p>
+        <p data-i18n="s.arch.sub">One server, one resident checkpoint at a time, hot-switched across six text/multimodal backends and five generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.</p>
       </div>
       <div class="card arch">
         <div class="arch-flow">
@@ -141,6 +141,7 @@
             <div class="backend"><b>MiniMax-H3-Image</b><span>h3.c · text encode<br>50-layer DiT → tiled VAE</span></div>
             <div class="backend"><b>MiniMax-H3</b><span>h3v.c · Ref2VA DiT<br>video VAE + audio VAE → mp4</span></div>
             <div class="backend"><b>MiniMax-Music3</b><span>music.c · global LM → RVQ<br>flow DiT → Flow-VAE → WAV</span></div>
+            <div class="backend"><b>YuE2-3B</b><span>yue2*.c · ABC/codec AR<br>flow NAR → Oobleck VAE → 48 kHz WAV</span></div>
             <div class="backend"><b>Sophon-Realtime-32B-Tag</b><span>rt_realtime.c · VAD<br>thinker → talker → HiFT</span></div>
           </div>
         </div>
@@ -268,8 +269,8 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.models.eyebrow">Checkpoints</p>
-        <h2 data-i18n="s.models">Ten models across five modalities</h2>
-        <p data-i18n="s.models.sub">Six text/multimodal models plus image, video, music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.</p>
+        <h2 data-i18n="s.models">Eleven models across five modalities</h2>
+        <p data-i18n="s.models.sub">Six text/multimodal models plus image, video, two music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.</p>
       </div>
       <div class="table-scroll">
         <table>
@@ -342,6 +343,13 @@
               <td data-i18n-label="th.decode" data-i18n="m8.decode">25.63 s / 1 s 2 steps</td>
             </tr>
             <tr>
+              <td data-i18n-label="th.model"><b>YuE2-3B</b><span class="sub" data-i18n="m11.sub">lyrics / ABC-conditioned instrumental + vocal music</span></td>
+              <td data-i18n-label="th.disk">≈6.76 + 0.49 GiB<span class="sub" data-i18n="m11.disk">BF16 parent + FP32 decoder</span></td>
+              <td data-i18n-label="th.shape" data-i18n="m11.shape">28-layer Mixture-of-Transformers: ABC/codec AR → 64-channel flow-matching NAR → Oobleck VAE</td>
+              <td data-i18n-label="th.ctx" data-i18n="m11.ctx">32 steps · 48 kHz stereo</td>
+              <td data-i18n-label="th.decode" data-i18n="m11.decode">24.57 min / 180 s song</td>
+            </tr>
+            <tr>
               <td data-i18n-label="th.model"><b>Sophon-Realtime-32B-Tag</b><span class="sub" data-i18n="m9.sub">full-duplex speech</span></td>
               <td data-i18n-label="th.disk">≈42 GiB<span class="sub" data-i18n="m9.disk">wired</span></td>
               <td data-i18n-label="th.shape" data-i18n="m9.shape">64-layer FP8 thinker → talker → flow + HiFT, 24 kHz</td>
@@ -363,6 +371,19 @@
           <div><b>17.30</b><span data-i18n="perf.decode">tok/s grouped decode</span></div>
         </div>
         <p data-i18n="perf.note">Individual full-chain requests, not broad averages or target rates. Mixed image + audio + video input is also supported.</p>
+      </div>
+      <div class="perf-panel perf-yue2">
+        <div class="perf-heading">
+          <h3 data-i18n="perf.yue2.title">Measured · YuE2-3B full song</h3>
+          <span data-i18n="perf.yue2.env">M3 Max · 128 GiB · Metal · 32 steps</span>
+        </div>
+        <div class="perf-grid">
+          <div><b>110.70 s</b><span data-i18n="perf.yue2.a">10 s instrumental · wall clock</span></div>
+          <div><b>339.06 s</b><span data-i18n="perf.yue2.b">60 s instrumental · wall clock</span></div>
+          <div><b>24.57 min</b><span data-i18n="perf.yue2.c">180 s instrumental · wall clock</span></div>
+          <div><b>100</b><span data-i18n="perf.yue2.d">WeMM review score, clipped samples 0</span></div>
+        </div>
+        <p data-i18n="perf.yue2.note">One pass writes the whole song at 48 kHz stereo; a vocal 180 s take measured 24.81 min. Wall clock is from a fixed M3 Max / Metal pipeline, not a target rate.</p>
       </div>
       <p class="note" data-i18n="models.note">Context is not free: KV cache, resident weights and expert banks all draw from the same 80% RAM ceiling. Figures span dated runs and configurations. H3's 72 GiB and Music3's 27.01 GiB are resident/wired subsets; the 1-second, 2-step music figure is a smoke benchmark, while production defaults to 20 seconds and 30 steps.</p>
 
@@ -408,6 +429,7 @@
     <div class="footer-brand"><img src="logo-mark.jpg" alt="Landapi" data-i18n-alt="brand.alt"> Landapi</div>
     <div class="footer-line" data-i18n="footer.line">cwick — complete, never-pruned text, multimodal and generative models on one Apple Silicon Mac.</div>
     <div class="footer-links">
+      <a href="mailto:lorik@landpai.com" data-i18n="footer.email">Email</a>
       <a href="https://github.com/landpai/cwick" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
       <a href="https://github.com/landpai/cwick" target="_blank" rel="noopener noreferrer" data-i18n="footer.license">MIT License</a>
       <a href="#main" data-i18n="footer.top">Top</a>
@@ -439,7 +461,7 @@
   var I18N = {
     en: {
       "doc.title": `cwick | Run high-precision models on-device · Landapi`,
-      "meta.desc": `cwick by Landapi — a pure-C on-device engine for ten complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
+      "meta.desc": `cwick by Landapi — a pure-C on-device engine for eleven complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
       "skip": `Skip to content`,
       "brand.alt": `Landapi logo`,
       "brand.sub": `On-device AI`,
@@ -449,7 +471,7 @@
 
       "hero.eyebrow": `Pure C · on-device inference engine`,
       "hero.lead": `Run high-precision models on-device.`,
-      "hero.desc": `A pure-C on-device inference engine running ten complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Inkling-2-Mini and WeMM-Video-35BA3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
+      "hero.desc": `A pure-C on-device inference engine running eleven complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Inkling-2-Mini, WeMM-Video-35BA3B and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
       "hero.cta.github": `View on GitHub`,
       "hero.cta.local": `Quick start`,
       "hero.art.alt": `Landapi cwick emblem`,
@@ -457,7 +479,7 @@
       "hero.chip.ceiling": `RAM ceiling`,
       "hero.art.tag": `Why the name`,
       "hero.art.caption": `A wick lets a large body of wax burn: the big MoEs stream from the SSD, the dense and multimedia models stay resident, and only a few gigabytes cross the bus for each token.`,
-      "stat1": `checkpoints: 6 text/multimodal + 4 generation/speech`,
+      "stat1": `checkpoints: 6 text/multimodal + 5 generation/speech`,
       "stat2": `published weight sizes, streamed or resident`,
       "stat3": `RAM ceiling, wired, swap stays flat`,
       "stat4": `launch context for text/multimodal models`,
@@ -467,7 +489,7 @@
 
       "s.arch.eyebrow": `Under the hood`,
       "s.arch": `How a request flows`,
-      "s.arch.sub": `One server, one resident checkpoint at a time, hot-switched across six text/multimodal backends and four generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.`,
+      "s.arch.sub": `One server, one resident checkpoint at a time, hot-switched across six text/multimodal backends and five generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.`,
       "arch.client": `Client — curl, coding agent, desktop chat app, built-in console`,
       "arch.queue": `single-slot text generation queue, arrival order`,
       "arch.side1": `jev.c · one prefill, read the distribution`,
@@ -488,8 +510,8 @@
       "arch.note": `C11 plus seven Objective-C files for Metal, native media decode, MP4 muxing and QR encoding. It links only macOS system frameworks — Accelerate, Metal, CoreImage, ImageIO, CoreGraphics — and the system sqlite3. No Python, no BLAS, no runtime conversion step. One binary, four subcommands: setup, run, serve, doctor.`,
 
       "s.models.eyebrow": `Checkpoints`,
-      "s.models": `Ten models across five modalities`,
-      "s.models.sub": `Six text/multimodal models plus image, video, music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.`,
+      "s.models": `Eleven models across five modalities`,
+      "s.models.sub": `Six text/multimodal models plus image, video, two music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.`,
       "th.model": `Model`,
       "th.disk": `On disk`,
       "th.shape": `Shape`,
@@ -538,6 +560,11 @@
       "m9.shape": `64-layer FP8 thinker → talker → flow + HiFT, 24 kHz`,
       "m9.ctx": `full duplex`,
       "m9.decode": `13.22 s / warm turn`,
+      "m11.sub": `lyrics / ABC-conditioned instrumental + vocal music`,
+      "m11.disk": `BF16 parent + FP32 decoder`,
+      "m11.shape": `28-layer Mixture-of-Transformers: ABC/codec AR → 64-channel flow-matching NAR → Oobleck VAE`,
+      "m11.ctx": `32 steps · 48 kHz stereo`,
+      "m11.decode": `24.57 min / 180 s song`,
       "perf.title": `Latest measured · WeMM-Video-35BA3B`,
       "perf.env": `M3 Max · 128 GiB · Metal`,
       "perf.image": `image Chat request`,
@@ -545,6 +572,13 @@
       "perf.video": `video Chat request`,
       "perf.decode": `tok/s grouped decode`,
       "perf.note": `Individual full-chain requests, not broad averages or target rates. Mixed image + audio + video input is also supported.`,
+      "perf.yue2.title": `Measured · YuE2-3B full song`,
+      "perf.yue2.env": `M3 Max · 128 GiB · Metal · 32 steps`,
+      "perf.yue2.a": `10 s instrumental · wall clock`,
+      "perf.yue2.b": `60 s instrumental · wall clock`,
+      "perf.yue2.c": `180 s instrumental · wall clock`,
+      "perf.yue2.d": `WeMM review score, clipped samples 0`,
+      "perf.yue2.note": `One pass writes the whole song at 48 kHz stereo; a vocal 180 s take measured 24.81 min. Wall clock is from a fixed M3 Max / Metal pipeline, not a target rate.`,
       "models.note": `Context is not free: KV cache, resident weights and expert banks all draw from the same 80% RAM ceiling. Figures span dated runs and configurations. H3's 72 GiB and Music3's 27.01 GiB are resident/wired subsets; the 1-second, 2-step music figure is a smoke benchmark, while production defaults to 20 seconds and 30 steps.`,
 
 
@@ -599,6 +633,7 @@
 
 
       "footer.line": `cwick — complete, never-pruned text, multimodal and generative models on one Apple Silicon Mac.`,
+      "footer.email": `Email · lorik@landpai.com`,
       "footer.github": `GitHub`,
       "footer.license": `MIT License`,
       "footer.top": `Top`,
@@ -649,7 +684,7 @@
 
     zh: {
       "doc.title": `cwick | 端侧跑高精度大模型 · Landapi`,
-      "meta.desc": `Landapi 旗下 cwick —— 纯 C 端侧推理引擎，在 Apple Silicon Mac 上运行 10 个完整的文本、多模态与生成模型，包括 WeMM-Video-35BA3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
+      "meta.desc": `Landapi 旗下 cwick —— 纯 C 端侧推理引擎，在 Apple Silicon Mac 上运行 11 个完整的文本、多模态与生成模型，包括 WeMM-Video-35BA3B 与 YuE2-3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
       "skip": `跳到正文`,
       "brand.alt": `Landapi 标志`,
       "brand.sub": `端侧推理`,
@@ -659,7 +694,7 @@
 
       "hero.eyebrow": `纯 C · 端侧推理引擎`,
       "hero.lead": `端侧跑高精度大模型`,
-      "hero.desc": `纯 C 端侧推理引擎，在单台 128 GiB Apple Silicon Mac 上运行 10 个完整的文本、图像、音频、视频、音乐与语音模型——包括 GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、Qwen3.5-9B、Inkling-2-Mini 与 WeMM-Video-35BA3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
+      "hero.desc": `纯 C 端侧推理引擎，在单台 128 GiB Apple Silicon Mac 上运行 11 个完整的文本、图像、音频、视频、音乐与语音模型——包括 GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、Qwen3.5-9B、Inkling-2-Mini、WeMM-Video-35BA3B 与 YuE2-3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
       "hero.cta.github": `在 GitHub 查看`,
       "hero.cta.local": `快速开始`,
       "hero.art.alt": `Landapi cwick 徽标`,
@@ -667,7 +702,7 @@
       "hero.chip.ceiling": `内存上限`,
       "hero.art.tag": `名字的由来`,
       "hero.art.caption": `灯芯是让一大块蜡持续燃烧的那根细线：大型 MoE 从 SSD 流式读取，稠密模型与多模态模型整份常驻，每个 token 真正过总线的只有几 GB。`,
-      "stat1": `10 个 checkpoint：6 个文本/多模态 + 4 个生成/语音`,
+      "stat1": `11 个 checkpoint：6 个文本/多模态 + 5 个生成/语音`,
       "stat2": `发布权重体积，流式读取或整份常驻`,
       "stat3": `内存上限，wired 且 swap 保持平`,
       "stat4": `文本/多模态模型启动上下文`,
@@ -677,7 +712,7 @@
 
       "s.arch.eyebrow": `内部实现`,
       "s.arch": `一次请求怎么走`,
-      "s.arch.sub": `一个服务端，同一时刻只驻留一个模型，在 6 个文本/多模态后端与 4 条生成或语音管线之间按需热切换。文本生成是单槽的；只读端点与进度查询并发应答，所以长任务也能被看着跑完。`,
+      "s.arch.sub": `一个服务端，同一时刻只驻留一个模型，在 6 个文本/多模态后端与 5 条生成或语音管线之间按需热切换。文本生成是单槽的；只读端点与进度查询并发应答，所以长任务也能被看着跑完。`,
       "arch.client": `客户端 —— curl、编程 Agent、桌面聊天应用、内置控制台`,
       "arch.queue": `单槽文本生成队列，按到达顺序`,
       "arch.side1": `jev.c · 一次 prefill，读答案位置的分布`,
@@ -698,8 +733,8 @@
       "arch.note": `C11，外加 7 个 Objective-C 文件，用于 Metal、原生媒体解码、MP4 封装与二维码编码。只链接 macOS 系统框架——Accelerate、Metal、CoreImage、ImageIO、CoreGraphics——以及系统自带的 sqlite3。没有 Python、没有 BLAS、没有运行期转换。一个二进制、四个子命令：setup、run、serve、doctor。`,
 
       "s.models.eyebrow": `适配模型`,
-      "s.models": `十大模型，横跨五种模态`,
-      "s.models.sub": `6 个文本/多模态模型，加图像、视频、音乐与语音四条管线。文本模型给的是 decode 速率，生成管线按每次产出计时。数据来自不同日期的 M3 Max、128 GiB、Metal 实测，并非同一轮统一重测。`,
+      "s.models": `十一大模型，横跨五种模态`,
+      "s.models.sub": `6 个文本/多模态模型，加图像、视频、两条音乐与语音五条管线。文本模型给的是 decode 速率，生成管线按每次产出计时。数据来自不同日期的 M3 Max、128 GiB、Metal 实测，并非同一轮统一重测。`,
       "th.model": `模型`,
       "th.disk": `磁盘占用`,
       "th.shape": `结构`,
@@ -748,6 +783,11 @@
       "m9.shape": `64 层 FP8 thinker → talker → flow + HiFT，24 kHz`,
       "m9.ctx": `全双工`,
       "m9.decode": `热回合 13.22 s`,
+      "m11.sub": `歌词 / ABC 条件，纯音乐与人声`,
+      "m11.disk": `BF16 主模 + FP32 解码器`,
+      "m11.shape": `28 层 Mixture-of-Transformers：ABC/codec AR → 64 通道 flow-matching NAR → Oobleck VAE`,
+      "m11.ctx": `32 步 · 48 kHz 立体声`,
+      "m11.decode": `180 秒歌曲 24.57 分钟`,
       "perf.title": `最新实测 · WeMM-Video-35BA3B`,
       "perf.env": `M3 Max · 128 GiB · Metal`,
       "perf.image": `图像 Chat 请求`,
@@ -755,6 +795,13 @@
       "perf.video": `视频 Chat 请求`,
       "perf.decode": `分组 decode tok/s`,
       "perf.note": `均为单次完整链路请求，不是宽泛平均值或目标速率。也支持图像、音频、视频混合输入。`,
+      "perf.yue2.title": `最新实测 · YuE2-3B 整曲生成`,
+      "perf.yue2.env": `M3 Max · 128 GiB · Metal · 32 步`,
+      "perf.yue2.a": `10 秒纯音乐 · 墙钟`,
+      "perf.yue2.b": `60 秒纯音乐 · 墙钟`,
+      "perf.yue2.c": `180 秒纯音乐 · 墙钟`,
+      "perf.yue2.d": `WeMM 回评分数，削波样本 0`,
+      "perf.yue2.note": `单次整段生成 48 kHz 立体声；180 秒带人声版本实测 24.81 分钟。墙钟来自固定 M3 Max / Metal 管线，不是目标速率。`,
       "models.note": `上下文不免费：KV 缓存、常驻权重与专家库都从同一个 80% 内存上限里出。数据跨日期与配置；H3 的 72 GiB、Music3 的 27.01 GiB 是常驻子集，1 秒 / 2 步音乐数据是冒烟基准，生产默认是 20 秒、30 步。`,
 
 
@@ -809,6 +856,7 @@
 
 
       "footer.line": `cwick —— 在一台 Apple Silicon Mac 上跑完整、未剪枝的文本、多模态与生成模型。`,
+      "footer.email": `邮箱 · lorik@landpai.com`,
       "footer.github": `GitHub`,
       "footer.license": `MIT 协议`,
       "footer.top": `顶部`,

@@ -74,6 +74,7 @@
           <a class="subtab" href="#architecture" data-st="architecture" data-i18n="st.arch">Architecture &amp; APIs</a>
           <a class="subtab" href="#models" data-st="models" data-i18n="st.models">Models &amp; performance</a>
           <a class="subtab" href="#quickstart" data-st="quickstart" data-i18n="st.quick">Quick start</a>
+          <a class="subtab" href="#skills" data-st="skills" data-i18n="st.skills">Skills</a>
         </nav>
       </div>
     </div>
@@ -421,6 +422,32 @@
       </div>
     </div>
   </section>
+  <!-- ===== skills ===== -->
+  <section data-st="skills" id="skills" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="s.skills.eyebrow">Expertise</p>
+        <h2 data-i18n="s.skills">Take the engine further</h2>
+        <p data-i18n="s.skills.sub">A WorkBuddy expert team for the work after an engine runs: secondary development, hardware porting and adapting specific models — each delivered with measurable, reproducible results. Scan to open it on your phone.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="card skills-copy">
+          <ul class="skills-list">
+            <li data-i18n="skills.i1">Secondary development — extend operators, interfaces and model pipelines</li>
+            <li data-i18n="skills.i2">Hardware porting — move to new chips and systems, staged with anchors and rollback</li>
+            <li data-i18n="skills.i3">Model adaptation — new versions and architectures, contract-checked and numerically aligned</li>
+          </ul>
+          <a class="btn btn-primary" id="skills-link" href="https://www.workbuddy.cn/share/asset?shareCode=I4EEWO7O8Kl5EiZyREjed1&amp;sig=s9YHsUmNK_ET7A_n" target="_blank" rel="noopener noreferrer"><span data-i18n="skills.open">Open the expert</span> →</a>
+        </div>
+        <div class="card skills-qr-card">
+          <a id="skills-qr" href="https://www.workbuddy.cn/share/asset?shareCode=I4EEWO7O8Kl5EiZyREjed1&amp;sig=s9YHsUmNK_ET7A_n" target="_blank" rel="noopener noreferrer" data-i18n-aria="skills.qr.aria" aria-label="Open the expert team">
+            <img src="skills-qr.png" alt="QR code to the expert team" data-i18n-alt="skills.qr.alt">
+          </a>
+          <p data-i18n="skills.qr.hint">Scan to open the expert team on WorkBuddy</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 </main>
 
@@ -670,6 +697,17 @@
       "st.arch": `Architecture & APIs`,
       "st.models": `Models & performance`,
       "st.quick": `Quick start`,
+      "st.skills": `Skills`,
+      "s.skills.eyebrow": `Expertise`,
+      "s.skills": `Take the engine further`,
+      "s.skills.sub": `A WorkBuddy expert team for the work after an engine runs: secondary development, hardware porting and adapting specific models — each delivered with measurable, reproducible results. Scan to open it on your phone.`,
+      "skills.i1": `Secondary development — extend operators, interfaces and model pipelines`,
+      "skills.i2": `Hardware porting — move to new chips and systems, staged with anchors and rollback`,
+      "skills.i3": `Model adaptation — new versions and architectures, contract-checked and numerically aligned`,
+      "skills.open": `Open the expert`,
+      "skills.qr.aria": `Open the expert team`,
+      "skills.qr.alt": `QR code to the expert team`,
+      "skills.qr.hint": `Scan to open the expert team on WorkBuddy`,
       "footer.copy": `Landapi · cwick · page content mirrors the local working copy.`,
 
       "copy.label": `Copy`,
@@ -893,6 +931,17 @@
       "st.arch": `架构与 API`,
       "st.models": `模型与性能`,
       "st.quick": `快速开始`,
+      "st.skills": `Skills`,
+      "s.skills.eyebrow": `专业能力`,
+      "s.skills": `让引擎走得更远`,
+      "s.skills.sub": `这是 WorkBuddy 上的专家团，承接引擎跑通之后的活：二次开发、硬件移植、适配特定大模型——每项交付都带可测、可复现的结果。扫码在手机上打开。`,
+      "skills.i1": `端侧推理引擎二次开发——扩展算子、接口与模型管线`,
+      "skills.i2": `硬件移植——迁移到新芯片与新系统，分阶段设锚点、可回滚`,
+      "skills.i3": `适配特定大模型——新版本与新架构，先验契约、再做数值对齐`,
+      "skills.open": `打开专家`,
+      "skills.qr.aria": `打开专家团`,
+      "skills.qr.alt": `专家团二维码`,
+      "skills.qr.hint": `扫码在 WorkBuddy 中打开专家团`,
       "footer.copy": `Landapi · cwick · 页面内容与本地工作副本一致。`,
 
       "copy.label": `复制`,
@@ -1219,7 +1268,7 @@
   var stButtons = [].slice.call(document.querySelectorAll(".subtab"));
   var stInner = document.querySelector(".subtabs-inner");
   var stSections = [].slice.call(document.querySelectorAll("#panel-cwick > section[data-st]"));
-  var ST_IDS = ["overview", "architecture", "models", "quickstart"];
+  var ST_IDS = ["overview", "architecture", "models", "quickstart", "skills"];
   var ST_ALIAS = { api: "architecture" };
   var currentSt = "overview";
   var scrollSpyTicking = false;
@@ -1302,7 +1351,7 @@
     stSections.forEach(function (section) {
       if (section.offsetTop <= marker) active = section.getAttribute("data-st");
     });
-    if (window.pageYOffset + window.innerHeight >= document.documentElement.scrollHeight - 4) active = "quickstart";
+    if (window.pageYOffset + window.innerHeight >= document.documentElement.scrollHeight - 4) active = "skills";
     if (active !== currentSt) selectSt(active);
     scrollSpyTicking = false;
   }

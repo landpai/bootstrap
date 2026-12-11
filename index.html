@@ -71,9 +71,9 @@
       <div class="subtabs">
         <nav class="subtabs-inner" data-i18n-aria="st.aria" aria-label="Sections">
           <a class="subtab" href="#overview" data-st="overview" aria-current="location" data-i18n="st.overview">Overview</a>
+          <a class="subtab" href="#quickstart" data-st="quickstart" data-i18n="st.quick">Quick start</a>
           <a class="subtab" href="#architecture" data-st="architecture" data-i18n="st.arch">Architecture &amp; APIs</a>
           <a class="subtab" href="#models" data-st="models" data-i18n="st.models">Models &amp; performance</a>
-          <a class="subtab" href="#quickstart" data-st="quickstart" data-i18n="st.quick">Quick start</a>
           <a class="subtab" href="#skills" data-st="skills" data-i18n="st.skills">Skills</a>
         </nav>
       </div>
@@ -115,6 +115,23 @@
         <div class="stat"><div class="value">5</div><div class="label" data-i18n="stat6">modalities: text · image · video · music · speech/audio</div></div>
         <div class="stat"><div class="value">80%</div><div class="label" data-i18n="stat3">RAM ceiling, wired, swap stays flat</div></div>
         <div class="stat"><div class="value">500K</div><div class="label" data-i18n="stat4">launch context for text/multimodal models</div></div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== quickstart ===== -->
+  <section data-st="quickstart" id="quickstart" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="s.quick.eyebrow">Get it running</p>
+        <h2 data-i18n="s.quick">One prompt to a local API</h2>
+        <p data-i18n="s.quick.sub">No Python, no conversion, no package manager. Paste one prompt into your agent and it deploys, builds and starts the text, image, video, music and speech pipelines for you.</p>
+      </div>
+      <div class="steps">
+        <div class="card step">
+          <h3 data-i18n="q1.title">Paste into your agent</h3>
+          <p data-i18n="q1.note">Copy the prompt below and paste it into your agent — it reads the install guide, then deploys, builds, installs and starts cwick for you.</p>
+          <pre data-i18n="q1.code"></pre>
+        </div>
       </div>
     </div>
   </section>
@@ -391,22 +408,6 @@
     </div>
   </section>
   <!-- ===== quick start ===== -->
-  <section data-st="quickstart" id="quickstart" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="s.quick.eyebrow">Get it running</p>
-        <h2 data-i18n="s.quick">One prompt to a local API</h2>
-        <p data-i18n="s.quick.sub">No Python, no conversion, no package manager. Paste one prompt into your agent and it deploys, builds and starts the text, image, video, music and speech pipelines for you.</p>
-      </div>
-      <div class="steps">
-        <div class="card step">
-          <h3 data-i18n="q1.title">Paste into your agent</h3>
-          <p data-i18n="q1.note">Copy the prompt below and paste it into your agent — it reads the install guide, then deploys, builds, installs and starts cwick for you.</p>
-          <pre data-i18n="q1.code"></pre>
-        </div>
-      </div>
-    </div>
-  </section>
   <!-- ===== skills ===== -->
   <section data-st="skills" id="skills" class="section">
     <div class="wrap">
@@ -1235,7 +1236,7 @@
   var stButtons = [].slice.call(document.querySelectorAll(".subtab"));
   var stInner = document.querySelector(".subtabs-inner");
   var stSections = [].slice.call(document.querySelectorAll("#panel-cwick > section[data-st]"));
-  var ST_IDS = ["overview", "architecture", "models", "quickstart", "skills"];
+  var ST_IDS = ["overview", "quickstart", "architecture", "models", "skills"];
   var ST_ALIAS = { api: "architecture" };
   var currentSt = "overview";
   var scrollSpyTicking = false;

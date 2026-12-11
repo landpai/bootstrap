@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="cwick by Landapi — a pure-C on-device engine for eleven complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
+<meta name="description" content="cwick by Landapi — a pure-C on-device engine for twelve complete text, multimodal and generative checkpoints on Apple Silicon Mac, including Qwen4-35B-A3B-FP8 and WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
 <meta name="theme-color" content="#f4f9fa">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="cwick | Run high-precision models on-device · Landapi">
-<meta property="og:description" content="cwick by Landapi — a pure-C on-device engine for eleven complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
+<meta property="og:description" content="cwick by Landapi — a pure-C on-device engine for twelve complete text, multimodal and generative checkpoints on Apple Silicon Mac, including Qwen4-35B-A3B-FP8 and WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
 <meta property="og:image" content="logo-mark.jpg">
 <meta name="twitter:card" content="summary">
 <title>cwick | Run high-precision models on-device · Landapi</title>
@@ -92,7 +92,7 @@
           <p class="eyebrow" data-i18n="hero.eyebrow">Pure C · on-device inference engine</p>
           <h1>cwick<span class="dot">.</span></h1>
           <p class="hero-lead" data-i18n="hero.lead">Run high-precision models on-device.</p>
-          <p class="hero-desc" data-i18n="hero.desc">A pure-C on-device inference engine running eleven complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Inkling-2-Mini, WeMM-Video-35BA3B and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.</p>
+          <p class="hero-desc" data-i18n="hero.desc">A pure-C on-device inference engine running twelve complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Qwen4-35B-A3B-FP8, Inkling-2-Mini, WeMM-Video-35BA3B and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/landpai/cwick" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.cta.github">View on GitHub</span> ↗</a>
             <a class="btn btn-ghost" href="#quickstart" data-go="quickstart"><span data-i18n="hero.cta.local">Quick start</span> →</a>
@@ -110,7 +110,7 @@
       <p class="art-caption"><strong data-i18n="hero.art.tag">Why the name</strong><span data-i18n="hero.art.caption">A wick lets a large body of wax burn: the big MoEs stream from the SSD, the dense and multimedia models stay resident, and only a few gigabytes cross the bus for each token.</span></p>
 
       <div class="stats">
-        <div class="stat"><div class="value">11</div><div class="label" data-i18n="stat1">checkpoints: 6 text/multimodal + 5 generation/speech</div></div>
+        <div class="stat"><div class="value">12</div><div class="label" data-i18n="stat1">checkpoints: 7 text/multimodal + 5 generation/speech</div></div>
         <div class="stat"><div class="value long">18–475 GiB</div><div class="label" data-i18n="stat2">published weight sizes, streamed or resident</div></div>
         <div class="stat"><div class="value">5</div><div class="label" data-i18n="stat6">modalities: text · image · video · music · speech/audio</div></div>
         <div class="stat"><div class="value">80%</div><div class="label" data-i18n="stat3">RAM ceiling, wired, swap stays flat</div></div>
@@ -141,7 +141,7 @@
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.arch.eyebrow">Under the hood</p>
         <h2 data-i18n="s.arch">How a request flows</h2>
-        <p data-i18n="s.arch.sub">One server, one resident checkpoint at a time, hot-switched across six text/multimodal backends and five generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.</p>
+        <p data-i18n="s.arch.sub">One server, one resident checkpoint at a time, hot-switched across seven text/multimodal backends and five generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.</p>
       </div>
       <div class="card arch">
         <div class="arch-flow">
@@ -154,6 +154,7 @@
             <div class="backend"><b>DeepSeek-V4.1</b><span>ds_model.c · ds_ops.c<br>ds_quant.c</span></div>
             <div class="backend"><b>MiniMax-M3.1</b><span>mm_model.c<br>mm_prompt.c</span></div>
             <div class="backend"><b>Qwen3.5-9B</b><span>q35_gpu.m · q35_engine.c<br>q35_prompt.c</span></div>
+            <div class="backend"><b>Qwen4-35B-A3B-FP8</b><span>q4_model.c · q4_gpu.m<br>q4_engine.c · Qwen-ViT</span></div>
             <div class="backend"><b>Inkling-2-Mini</b><span>ik.c · ik_engine.c<br>ik_vision.c · ik_prompt.c</span></div>
             <div class="backend"><b>WeMM-Video-35BA3B</b><span>wemm_model.c · wemm_engine.c<br>vision · audio · native video</span></div>
             <div class="backend"><b>MiniMax-H3-Image</b><span>h3.c · text encode<br>50-layer DiT → tiled VAE</span></div>
@@ -214,7 +215,7 @@
         <div class="card api-kind">
           <span class="kind-tag">WeMM</span>
           <h3 data-i18n="k8.title">Multimodal understanding</h3>
-          <p data-i18n="k8.body">WeMM accepts inline image, audio and video through Chat Completions, Responses, Messages and System One. Media stays ordered; output remains text or SSE.</p>
+          <p data-i18n="k8.body">WeMM accepts inline image, audio and video; Qwen4 and Inkling accept image (Qwen4 also video). All go through Chat Completions, Responses, Messages and System One. Media stays ordered; output remains text or SSE.</p>
           <code>/v1/chat/completions · /v1/responses<br>/v1/messages · /v1/systemone</code>
         </div>
         <div class="card api-kind">
@@ -287,8 +288,8 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.models.eyebrow">Checkpoints</p>
-        <h2 data-i18n="s.models">Eleven models across five modalities</h2>
-        <p data-i18n="s.models.sub">Six text/multimodal models plus image, video, two music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.</p>
+        <h2 data-i18n="s.models">Twelve models across five modalities</h2>
+        <p data-i18n="s.models.sub">Seven text/multimodal models plus image, video, two music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.</p>
       </div>
       <div class="table-scroll">
         <table>
@@ -340,6 +341,13 @@
               <td data-i18n-label="th.decode" data-i18n="m10.decode">17.30 tok/s grouped decode</td>
             </tr>
             <tr>
+              <td data-i18n-label="th.model"><b>Qwen4-35B-A3B-FP8</b><span class="sub" data-i18n="m12.sub">text + image + video understanding · native FP8 MoE</span></td>
+              <td data-i18n-label="th.disk">≈56 GiB<span class="sub" data-i18n="m12.disk">33 shards</span></td>
+              <td data-i18n-label="th.shape" data-i18n="m12.shape">40 layers: 30 Gated DeltaNet + 10 full attention · 256 experts top-8 · FP8-E4M3, BF16 dense</td>
+              <td data-i18n-label="th.ctx">500K</td>
+              <td data-i18n-label="th.decode" data-i18n="m12.decode">34–36 tok/s text GPU single step</td>
+            </tr>
+            <tr>
               <td data-i18n-label="th.model"><b>MiniMax-H3-Image</b><span class="sub" data-i18n="m6.sub">text-to-image &amp; editing</span></td>
               <td data-i18n-label="th.disk">≈190 GiB<span class="sub" data-i18n="m6.disk">two trees</span></td>
               <td data-i18n-label="th.shape" data-i18n="m6.shape">Qwen3-VL conditioner → 50-layer DiT → tiled ViT VAE</td>
@@ -389,6 +397,19 @@
           <div><b>17.30</b><span data-i18n="perf.decode">tok/s grouped decode</span></div>
         </div>
         <p data-i18n="perf.note">Individual full-chain requests, not broad averages or target rates. Mixed image + audio + video input is also supported.</p>
+      </div>
+      <div class="perf-panel perf-yue2">
+        <div class="perf-heading">
+          <h3 data-i18n="perf.q4.title">Measured · Qwen4-35B-A3B-FP8</h3>
+          <span data-i18n="perf.env">M3 Max · 128 GiB · Metal</span>
+        </div>
+        <div class="perf-grid">
+          <div><b>35.8</b><span data-i18n="perf.q4.short">tok/s short-text decode</span></div>
+          <div><b>33.9</b><span data-i18n="perf.q4.long">tok/s long-text decode</span></div>
+          <div><b>25–32</b><span data-i18n="perf.q4.image">tok/s image decode</span></div>
+          <div><b>17.2</b><span data-i18n="perf.q4.video">tok/s video decode</span></div>
+        </div>
+        <p data-i18n="perf.q4.note">One Metal command buffer encodes all 40 layers. Image/video figures include the vision-tower time in TTFT; short video answers carry a fixed post-prefill cost. Individual clean-instance runs, not target rates.</p>
       </div>
       <div class="perf-panel perf-yue2">
         <div class="perf-heading">
@@ -474,7 +495,7 @@
   var I18N = {
     en: {
       "doc.title": `cwick | Run high-precision models on-device · Landapi`,
-      "meta.desc": `cwick by Landapi — a pure-C on-device engine for eleven complete text, multimodal and generative checkpoints on Apple Silicon Mac, including WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
+      "meta.desc": `cwick by Landapi — a pure-C on-device engine for twelve complete text, multimodal and generative checkpoints on Apple Silicon Mac, including Qwen4-35B-A3B-FP8 and WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
       "skip": `Skip to content`,
       "brand.alt": `Landapi logo`,
       "brand.sub": `On-device AI`,
@@ -484,7 +505,7 @@
 
       "hero.eyebrow": `Pure C · on-device inference engine`,
       "hero.lead": `Run high-precision models on-device.`,
-      "hero.desc": `A pure-C on-device inference engine running eleven complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Inkling-2-Mini, WeMM-Video-35BA3B and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
+      "hero.desc": `A pure-C on-device inference engine running twelve complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Qwen4-35B-A3B-FP8, Inkling-2-Mini, WeMM-Video-35BA3B and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
       "hero.cta.github": `View on GitHub`,
       "hero.cta.local": `Quick start`,
       "hero.art.alt": `Landapi cwick emblem`,
@@ -492,7 +513,7 @@
       "hero.chip.ceiling": `RAM ceiling`,
       "hero.art.tag": `Why the name`,
       "hero.art.caption": `A wick lets a large body of wax burn: the big MoEs stream from the SSD, the dense and multimedia models stay resident, and only a few gigabytes cross the bus for each token.`,
-      "stat1": `checkpoints: 6 text/multimodal + 5 generation/speech`,
+      "stat1": `checkpoints: 7 text/multimodal + 5 generation/speech`,
       "stat2": `published weight sizes, streamed or resident`,
       "stat3": `RAM ceiling, wired, swap stays flat`,
       "stat4": `launch context for text/multimodal models`,
@@ -502,7 +523,7 @@
 
       "s.arch.eyebrow": `Under the hood`,
       "s.arch": `How a request flows`,
-      "s.arch.sub": `One server, one resident checkpoint at a time, hot-switched across six text/multimodal backends and five generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.`,
+      "s.arch.sub": `One server, one resident checkpoint at a time, hot-switched across seven text/multimodal backends and five generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.`,
       "arch.client": `Client — curl, coding agent, desktop chat app, built-in console`,
       "arch.queue": `single-slot text generation queue, arrival order`,
       "arch.side1": `jev.c · one prefill, read the distribution`,
@@ -523,8 +544,8 @@
       "arch.note": `C11 plus seven Objective-C files for Metal, native media decode, MP4 muxing and QR encoding. It links only macOS system frameworks — Accelerate, Metal, CoreImage, ImageIO, CoreGraphics — and the system sqlite3. No Python, no BLAS, no runtime conversion step. One binary, four subcommands: setup, run, serve, doctor.`,
 
       "s.models.eyebrow": `Checkpoints`,
-      "s.models": `Eleven models across five modalities`,
-      "s.models.sub": `Six text/multimodal models plus image, video, two music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.`,
+      "s.models": `Twelve models across five modalities`,
+      "s.models.sub": `Seven text/multimodal models plus image, video, two music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.`,
       "th.model": `Model`,
       "th.disk": `On disk`,
       "th.shape": `Shape`,
@@ -553,6 +574,10 @@
       "m10.disk": `17 shards · full BF16`,
       "m10.shape": `40 layers · 256 experts top-8 · 27-layer ViT · Whisper + Q-Former`,
       "m10.decode": `17.30 tok/s grouped decode`,
+      "m12.sub": `text + image + video understanding · native FP8 MoE`,
+      "m12.disk": `33 shards`,
+      "m12.shape": `40 layers: 30 Gated DeltaNet + 10 full attention · 256 experts top-8 · FP8-E4M3, BF16 dense`,
+      "m12.decode": `34–36 tok/s text GPU single step`,
       "m6.sub": `text-to-image & editing`,
       "m6.disk": `two trees`,
       "m6.shape": `Qwen3-VL conditioner → 50-layer DiT → tiled ViT VAE`,
@@ -585,6 +610,12 @@
       "perf.video": `video Chat request`,
       "perf.decode": `tok/s grouped decode`,
       "perf.note": `Individual full-chain requests, not broad averages or target rates. Mixed image + audio + video input is also supported.`,
+      "perf.q4.title": `Measured · Qwen4-35B-A3B-FP8`,
+      "perf.q4.short": `tok/s short-text decode`,
+      "perf.q4.long": `tok/s long-text decode`,
+      "perf.q4.image": `tok/s image decode`,
+      "perf.q4.video": `tok/s video decode`,
+      "perf.q4.note": `One Metal command buffer encodes all 40 layers. Image/video figures include the vision-tower time in TTFT; short video answers carry a fixed post-prefill cost. Individual clean-instance runs, not target rates.`,
       "perf.yue2.title": `Measured · YuE2-3B full song`,
       "perf.yue2.env": `M3 Max · 128 GiB · Metal · 32 steps`,
       "perf.yue2.a": `10 s instrumental · wall clock`,
@@ -668,7 +699,7 @@
       "k7.title": `Full-duplex speech`,
       "k7.body": `WebSocket realtime: the model hears and speaks in the same turn, with VAD endpointing, streaming audio and aggregate stats.`,
       "k8.title": `Multimodal understanding`,
-      "k8.body": `WeMM accepts inline image, audio and video through Chat Completions, Responses, Messages and System One. Media stays ordered; output remains text or SSE.`,
+      "k8.body": `WeMM accepts inline image, audio and video; Qwen4 and Inkling accept image (Qwen4 also video). All go through Chat Completions, Responses, Messages and System One. Media stays ordered; output remains text or SSE.`,
       "st.aria": `Sections`,
       "st.overview": `Overview`,
       "st.arch": `Architecture & APIs`,
@@ -699,7 +730,7 @@
 
     zh: {
       "doc.title": `cwick | 端侧跑高精度大模型 · Landapi`,
-      "meta.desc": `Landapi 旗下 cwick —— 纯 C 端侧推理引擎，在 Apple Silicon Mac 上运行 11 个完整的文本、多模态与生成模型，包括 WeMM-Video-35BA3B 与 YuE2-3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
+      "meta.desc": `Landapi 旗下 cwick —— 纯 C 端侧推理引擎，在 Apple Silicon Mac 上运行 12 个完整的文本、多模态与生成模型，包括 Qwen4-35B-A3B-FP8 与 WeMM-Video-35BA3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
       "skip": `跳到正文`,
       "brand.alt": `Landapi 标志`,
       "brand.sub": `端侧推理`,
@@ -709,7 +740,7 @@
 
       "hero.eyebrow": `纯 C · 端侧推理引擎`,
       "hero.lead": `端侧跑高精度大模型`,
-      "hero.desc": `纯 C 端侧推理引擎，在单台 128 GiB Apple Silicon Mac 上运行 11 个完整的文本、图像、音频、视频、音乐与语音模型——包括 GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、Qwen3.5-9B、Inkling-2-Mini、WeMM-Video-35BA3B 与 YuE2-3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
+      "hero.desc": `纯 C 端侧推理引擎，在单台 128 GiB Apple Silicon Mac 上运行 12 个完整的文本、图像、音频、视频、音乐与语音模型——包括 GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、Qwen3.5-9B、Qwen4-35B-A3B-FP8、Inkling-2-Mini、WeMM-Video-35BA3B 与 YuE2-3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
       "hero.cta.github": `在 GitHub 查看`,
       "hero.cta.local": `快速开始`,
       "hero.art.alt": `Landapi cwick 徽标`,
@@ -717,7 +748,7 @@
       "hero.chip.ceiling": `内存上限`,
       "hero.art.tag": `名字的由来`,
       "hero.art.caption": `灯芯是让一大块蜡持续燃烧的那根细线：大型 MoE 从 SSD 流式读取，稠密模型与多模态模型整份常驻，每个 token 真正过总线的只有几 GB。`,
-      "stat1": `11 个 checkpoint：6 个文本/多模态 + 5 个生成/语音`,
+      "stat1": `12 个 checkpoint：7 个文本/多模态 + 5 个生成/语音`,
       "stat2": `发布权重体积，流式读取或整份常驻`,
       "stat3": `内存上限，wired 且 swap 保持平`,
       "stat4": `文本/多模态模型启动上下文`,
@@ -727,7 +758,7 @@
 
       "s.arch.eyebrow": `内部实现`,
       "s.arch": `一次请求怎么走`,
-      "s.arch.sub": `一个服务端，同一时刻只驻留一个模型，在 6 个文本/多模态后端与 5 条生成或语音管线之间按需热切换。文本生成是单槽的；只读端点与进度查询并发应答，所以长任务也能被看着跑完。`,
+      "s.arch.sub": `一个服务端，同一时刻只驻留一个模型，在 7 个文本/多模态后端与 5 条生成或语音管线之间按需热切换。文本生成是单槽的；只读端点与进度查询并发应答，所以长任务也能被看着跑完。`,
       "arch.client": `客户端 —— curl、编程 Agent、桌面聊天应用、内置控制台`,
       "arch.queue": `单槽文本生成队列，按到达顺序`,
       "arch.side1": `jev.c · 一次 prefill，读答案位置的分布`,
@@ -748,8 +779,8 @@
       "arch.note": `C11，外加 7 个 Objective-C 文件，用于 Metal、原生媒体解码、MP4 封装与二维码编码。只链接 macOS 系统框架——Accelerate、Metal、CoreImage、ImageIO、CoreGraphics——以及系统自带的 sqlite3。没有 Python、没有 BLAS、没有运行期转换。一个二进制、四个子命令：setup、run、serve、doctor。`,
 
       "s.models.eyebrow": `适配模型`,
-      "s.models": `十一大模型，横跨五种模态`,
-      "s.models.sub": `6 个文本/多模态模型，加图像、视频、两条音乐与语音五条管线。文本模型给的是 decode 速率，生成管线按每次产出计时。数据来自不同日期的 M3 Max、128 GiB、Metal 实测，并非同一轮统一重测。`,
+      "s.models": `十二大模型，横跨五种模态`,
+      "s.models.sub": `7 个文本/多模态模型，加图像、视频、两条音乐与语音五条管线。文本模型给的是 decode 速率，生成管线按每次产出计时。数据来自不同日期的 M3 Max、128 GiB、Metal 实测，并非同一轮统一重测。`,
       "th.model": `模型`,
       "th.disk": `磁盘占用`,
       "th.shape": `结构`,
@@ -778,6 +809,10 @@
       "m10.disk": `17 分片 · 完整 BF16`,
       "m10.shape": `40 层 · 256 专家 top-8 · 27 层 ViT · Whisper + Q-Former`,
       "m10.decode": `分组 decode 17.30 tok/s`,
+      "m12.sub": `文本 + 图像 + 视频理解 · 原生 FP8 MoE`,
+      "m12.disk": `33 分片`,
+      "m12.shape": `40 层：30 层 Gated DeltaNet + 10 层全注意 · 256 专家 top-8 · FP8-E4M3，稠密 BF16`,
+      "m12.decode": `文本 34–36 tok/s（GPU 单步）`,
       "m6.sub": `文生图与图像编辑`,
       "m6.disk": `两棵树`,
       "m6.shape": `Qwen3-VL 条件编码器 → 50 层 DiT → 分块 ViT VAE`,
@@ -810,6 +845,12 @@
       "perf.video": `视频 Chat 请求`,
       "perf.decode": `分组 decode tok/s`,
       "perf.note": `均为单次完整链路请求，不是宽泛平均值或目标速率。也支持图像、音频、视频混合输入。`,
+      "perf.q4.title": `最新实测 · Qwen4-35B-A3B-FP8`,
+      "perf.q4.short": `tok/s 短文本 decode`,
+      "perf.q4.long": `tok/s 长文本 decode`,
+      "perf.q4.image": `tok/s 图像 decode`,
+      "perf.q4.video": `tok/s 视频 decode`,
+      "perf.q4.note": `40 层全部编码进一个 Metal command buffer。图像/视频的数字把视觉塔耗时算进了 TTFT；短视频回答带一段预填后的固定开销。均为干净实例的单次实测，不是目标速率。`,
       "perf.yue2.title": `最新实测 · YuE2-3B 整曲生成`,
       "perf.yue2.env": `M3 Max · 128 GiB · Metal · 32 步`,
       "perf.yue2.a": `10 秒纯音乐 · 墙钟`,
@@ -893,7 +934,7 @@
       "k7.title": `全双工语音`,
       "k7.body": `WebSocket 实时：同一回合里边听边说，带 VAD 断点检测、流式音频与聚合统计。`,
       "k8.title": `多模态理解`,
-      "k8.body": `WeMM 通过 Chat Completions、Responses、Messages 与 System One 接收内联图像、音频和视频；保持媒体顺序，输出仍为文本或 SSE。`,
+      "k8.body": `WeMM 接收内联图像、音频和视频；Qwen4 与 Inkling 接收图像（Qwen4 也支持视频）。三者都走 Chat Completions、Responses、Messages 与 System One；保持媒体顺序，输出仍为文本或 SSE。`,
       "st.aria": `页面分区`,
       "st.overview": `概述`,
       "st.arch": `架构与 API`,

@@ -395,29 +395,14 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.quick.eyebrow">Get it running</p>
-        <h2 data-i18n="s.quick">Four steps to a local API</h2>
-        <p data-i18n="s.quick.sub">No Python, no conversion, no package manager. Build once, download a checkpoint, then start the text, image, video, music and speech pipelines together.</p>
+        <h2 data-i18n="s.quick">One prompt to a local API</h2>
+        <p data-i18n="s.quick.sub">No Python, no conversion, no package manager. Paste one prompt into your agent and it deploys, builds and starts the text, image, video, music and speech pipelines for you.</p>
       </div>
       <div class="steps">
         <div class="card step">
-          <h3 data-i18n="q1.title">1 · Clone and build</h3>
-          <p data-i18n="q1.note">macOS on Apple Silicon and clang are the only prerequisites.</p>
+          <h3 data-i18n="q1.title">Paste into your agent</h3>
+          <p data-i18n="q1.note">Copy the prompt below and paste it into your agent — it reads the install guide, then deploys, builds, installs and starts cwick for you.</p>
           <pre data-i18n="q1.code"></pre>
-        </div>
-        <div class="card step">
-          <h3 data-i18n="q2.title">2 · Download a checkpoint</h3>
-          <p data-i18n="q2.note">The example downloads WeMM-Video-35BA3B for text, image, audio and video understanding. Other checkpoints use the same downloader.</p>
-          <pre data-i18n="q2.code"></pre>
-        </div>
-        <div class="card step">
-          <h3 data-i18n="q3.title">3 · Start the server</h3>
-          <p data-i18n="q3.note">start.sh serves :8001 with a 500K context and registers realtime speech, image, video and music pipelines. Direct `./cwick serve` defaults to :8000.</p>
-          <pre data-i18n="q3.code"></pre>
-        </div>
-        <div class="card step">
-          <h3 data-i18n="q4.title">4 · Send a request</h3>
-          <p data-i18n="q4.note">GET /v1/models lists the resident checkpoint id. The same OpenAI-compatible client can switch to image, video, music or speech endpoints.</p>
-          <pre data-i18n="q4.code"></pre>
         </div>
       </div>
     </div>
@@ -611,20 +596,11 @@
 
 
       "s.quick.eyebrow": `Get it running`,
-      "s.quick": `Four steps to a local API`,
-      "s.quick.sub": `No Python, no conversion, no package manager. Build once, download a checkpoint, then start the text, image, video, music and speech pipelines together.`,
-      "q1.title": `1 · Clone and build`,
-      "q1.note": `macOS on Apple Silicon and clang are the only prerequisites.`,
-      "q1.code": `<span class="cmd">git clone</span> https://github.com/landpai/cwick.git\n<span class="cmd">cd</span> cwick\n<span class="cmd">make</span> &amp;&amp; <span class="cmd">make test</span>          <span class="cm"># builds ./cwick, then runs the verification suite</span>`,
-      "q2.title": `2 · Download a checkpoint`,
-      "q2.note": `The example downloads WeMM-Video-35BA3B for text, image, audio and video understanding. Other checkpoints use the same downloader.`,
-      "q2.code": `<span class="cmd">./download_model.sh</span> tencent/WeMM-Video-35BA3B \\\n  <span class="cmd">-o</span> ./models/tencent/WeMM-Video-35BA3B \\\n  <span class="cmd">--include</span> '*.safetensors' '*.json' <span class="cmd">-j</span> 2`,
-      "q3.title": `3 · Start the server`,
-      "q3.note": `start.sh serves :8001 with a 500K context and registers realtime speech, image, video and music pipelines. Direct ./cwick serve defaults to :8000.`,
-      "q3.code": `<span class="cmd">sh ./start.sh</span> wemm   <span class="cm"># 500K context, serves :8001</span>\n<span class="cm"># aliases: glm · deepseek · minimax · qwen3.5-9b · ik · wemm</span>`,
-      "q4.title": `4 · Send a request`,
-      "q4.note": `GET /v1/models lists the resident checkpoint id. The same OpenAI-compatible client can switch to image, video, music or speech endpoints.`,
-      "q4.code": `TOKEN=$(\<span class="cmd">curl</span> -s localhost:8001/v1/auth/login -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"password":"cwick-local"}'</span> | sed -n <span class="str">'s/.*"token":"\\([^"]*\\)".*/\\1/p'</span>)\n\n<span class="cmd">curl</span> -N localhost:8001/v1/chat/completions \\\n  -H <span class="str">"Authorization: Bearer $TOKEN"</span> -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"model":"WeMM-Video-35BA3B","stream":true,"max_tokens":128,</span>\n<span class="str">       "messages":[{"role":"user","content":"Explain MoE routing in one paragraph."}]}'</span>`,
+      "s.quick": `One prompt to a local API`,
+      "s.quick.sub": `No Python, no conversion, no package manager. Paste one prompt into your agent and it deploys, builds and starts the text, image, video, music and speech pipelines for you.`,
+      "q1.title": `Paste into your agent`,
+      "q1.note": `Copy the prompt below and paste it into your agent — it reads the install guide, then deploys, builds, installs and starts cwick for you.`,
+      "q1.code": `<span class="str">Please read https://raw.githubusercontent.com/landpai/cwick/main/install.txt and help deploy, build, install and use cwick.</span>`,
 
       "s.api.eyebrow": `Interfaces`,
       "s.api": `API surface`,
@@ -845,20 +821,11 @@
 
 
       "s.quick.eyebrow": `跑起来`,
-      "s.quick": `四步得到一个本地 API`,
-      "s.quick.sub": `没有 Python、没有转换步骤、没有包管理器。编译一次、下载模型，然后同时启动文本、图像、视频、音乐与语音管线。`,
-      "q1.title": `1 · 克隆并构建`,
-      "q1.note": `前置条件只有 macOS（Apple Silicon）和 clang。`,
-      "q1.code": `<span class="cmd">git clone</span> https://github.com/landpai/cwick.git\n<span class="cmd">cd</span> cwick\n<span class="cmd">make</span> &amp;&amp; <span class="cmd">make test</span>          <span class="cm"># 编译出 ./cwick，再跑验证套件</span>`,
-      "q2.title": `2 · 下载模型`,
-      "q2.note": `示例下载 WeMM-Video-35BA3B，用于文本、图像、音频与视频理解。其他模型也使用同一个下载脚本。`,
-      "q2.code": `<span class="cmd">./download_model.sh</span> tencent/WeMM-Video-35BA3B \\\n  <span class="cmd">-o</span> ./models/tencent/WeMM-Video-35BA3B \\\n  <span class="cmd">--include</span> '*.safetensors' '*.json' <span class="cmd">-j</span> 2`,
-      "q3.title": `3 · 启动服务`,
-      "q3.note": `start.sh 以 500K 上下文服务 :8001，并注册实时语音、图像、视频与音乐管线。直接运行 ./cwick serve 默认端口是 :8000。`,
-      "q3.code": `<span class="cmd">sh ./start.sh</span> wemm   <span class="cm"># 500K 上下文，服务 :8001</span>\n<span class="cm"># 别名：glm · deepseek · minimax · qwen3.5-9b · ik · wemm</span>`,
-      "q4.title": `4 · 发起一次调用`,
-      "q4.note": `GET /v1/models 会列出当前常驻 checkpoint 的 id。同一 OpenAI 兼容客户端也能切换到图像、视频、音乐或语音端点。`,
-      "q4.code": `TOKEN=$(\<span class="cmd">curl</span> -s localhost:8001/v1/auth/login -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"password":"cwick-local"}'</span> | sed -n <span class="str">'s/.*"token":"\\([^"]*\\)".*/\\1/p'</span>)\n\n<span class="cmd">curl</span> -N localhost:8001/v1/chat/completions \\\n  -H <span class="str">"Authorization: Bearer $TOKEN"</span> -H <span class="str">'Content-Type: application/json'</span> \\\n  -d <span class="str">'{"model":"WeMM-Video-35BA3B","stream":true,"max_tokens":128,</span>\n<span class="str">       "messages":[{"role":"user","content":"Explain MoE routing in one paragraph."}]}'</span>`,
+      "s.quick": `一条提示词跑起本地 API`,
+      "s.quick.sub": `没有 Python、没有转换步骤、没有包管理器。把提示词粘贴给你的 Agent，它会替你部署、编译并启动文本、图像、视频、音乐与语音管线。`,
+      "q1.title": `粘贴给 Agent`,
+      "q1.note": `复制下面的提示词，粘贴到你的 Agent 里。它会阅读安装说明，替你完成部署、编译、安装和使用。`,
+      "q1.code": `<span class="str">请阅读 https://raw.githubusercontent.com/landpai/cwick/main/install.txt 协助用户部署/编译/安装/使用cwick</span>`,
 
       "s.api.eyebrow": `接口`,
       "s.api": `API 一览`,

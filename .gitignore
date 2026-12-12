@@ -47,6 +47,7 @@ tools/
 *.map
 *.log
 .cwick*
+*.miora
 
 # Local configuration and credentials
 .env

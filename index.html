@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="cwick by Landapi — a pure-C on-device engine for thirteen complete text, multimodal and generative checkpoints on Apple Silicon Mac, including Qwen4-35B-A3B-FP8, NemoChonk-Nano-95B-A7B and WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
+<meta name="description" content="cwick by Landapi — a pure-C on-device engine for sixteen complete text, multimodal and generative checkpoints on Apple Silicon Mac, including Qwen4-35B-A3B-FP8, NemoChonk-Nano-95B-A7B, WeMM-Video-35BA3B, Muse-Glimmer-1.5-30B-Uncensored, ACE-Music-V1-Flash, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
 <meta name="theme-color" content="#141618">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="cwick | Run high-precision models on-device · Landapi">
-<meta property="og:description" content="cwick by Landapi — a pure-C on-device engine for thirteen complete text, multimodal and generative checkpoints on Apple Silicon Mac, including Qwen4-35B-A3B-FP8, NemoChonk-Nano-95B-A7B and WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
+<meta property="og:description" content="cwick by Landapi — a pure-C on-device engine for sixteen complete text, multimodal and generative checkpoints on Apple Silicon Mac, including Qwen4-35B-A3B-FP8, NemoChonk-Nano-95B-A7B, WeMM-Video-35BA3B, Muse-Glimmer-1.5-30B-Uncensored, ACE-Music-V1-Flash, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.">
 <meta property="og:image" content="logo-mark.png">
 <meta name="twitter:card" content="summary">
 <title>cwick | Run high-precision models on-device · Landapi</title>
 <link rel="icon" type="image/png" href="logo-mark.png">
 <link rel="preload" as="image" href="logo-mark.png">
-<link rel="stylesheet" href="styles.css?v=20261212b">
+<link rel="stylesheet" href="styles.css?v=20261231a">
 <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
 <script defer data-site="s_cf6jbjo5" data-scroll-depth data-outbound-links data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 </head>
@@ -109,13 +109,13 @@
       </div>
     </div>
     <div class="wrap hero-deck">
-      <p class="hero-desc" data-i18n="hero.desc">A pure-C on-device inference engine running thirteen complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Qwen4-35B-A3B-FP8, Inkling-2-Mini, NemoChonk-Nano-95B-A7B, WeMM-Video-35BA3B and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.</p>
+      <p class="hero-desc" data-i18n="hero.desc">A pure-C on-device inference engine running sixteen complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Qwen4-35B-A3B-FP8, Inkling-2-Mini, NemoChonk-Nano-95B-A7B, WeMM-Video-35BA3B, Muse-Glimmer-1.5-30B, ACE-Music-V1-Flash and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.</p>
       <p class="art-caption"><strong data-i18n="hero.art.tag">Why the name</strong><span data-i18n="hero.art.caption">A wick lets a large body of wax burn: the big MoEs stream from the SSD, the dense and multimedia models stay resident, and only a few gigabytes cross the bus for each token.</span></p>
     </div>
     <div class="wrap">
       <div class="stats">
-        <div class="stat"><div class="value">13</div><div class="label" data-i18n="stat1">checkpoints: 8 text/multimodal + 5 generation/speech</div></div>
-        <div class="stat"><div class="value long">18–475 GiB</div><div class="label" data-i18n="stat2">published weight sizes, streamed or resident</div></div>
+        <div class="stat"><div class="value">16</div><div class="label" data-i18n="stat1">checkpoints: 10 text/multimodal + 6 generation/speech</div></div>
+        <div class="stat"><div class="value long">0.77–475 GiB</div><div class="label" data-i18n="stat2">published weight sizes, streamed or resident</div></div>
         <div class="stat"><div class="value">5</div><div class="label" data-i18n="stat6">modalities: text · image · video · music · speech/audio</div></div>
         <div class="stat"><div class="value">80%</div><div class="label" data-i18n="stat3">RAM ceiling, wired, swap stays flat</div></div>
         <div class="stat"><div class="value">500K</div><div class="label" data-i18n="stat4">launch context for text/multimodal models</div></div>
@@ -145,7 +145,7 @@
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.arch.eyebrow">Under the hood</p>
         <h2 data-i18n="s.arch">How a request flows</h2>
-        <p data-i18n="s.arch.sub">One server, one resident checkpoint at a time, hot-switched across eight text/multimodal backends and five generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.</p>
+        <p data-i18n="s.arch.sub">One server, one resident checkpoint at a time, hot-switched across ten text/multimodal backends and six generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.</p>
       </div>
       <div class="card arch">
         <div class="arch-flow">
@@ -160,10 +160,13 @@
             <div class="backend"><b>Qwen3.5-9B</b><span>q35_gpu.m · q35_engine.c<br>q35_prompt.c</span></div>
             <div class="backend"><b>Qwen4-35B-A3B-FP8</b><span>q4_model.c · q4_gpu.m<br>q4_engine.c · Qwen-ViT</span></div>
             <div class="backend"><b>NemoChonk-Nano-95B-A7B</b><span>nc_*.c · GDP + DSA<br>MXFP4 MoE · Pixtral tower</span></div>
+            <div class="backend"><b>Muse-Glimmer-1.5-30B</b><span>mg_*.c · dense 52-layer BF16<br>ViT-G/14 · text/image/video</span></div>
+            <div class="backend"><b>minimind-3o-moe</b><span>mo_model.c · 8-layer MoE<br>SigLIP2 tower · 0.77 GiB wired</span></div>
             <div class="backend"><b>Inkling-2-Mini</b><span>ik.c · ik_engine.c<br>ik_vision.c · ik_prompt.c</span></div>
             <div class="backend"><b>WeMM-Video-35BA3B</b><span>wemm_model.c · wemm_engine.c<br>vision · audio · native video</span></div>
             <div class="backend"><b>MiniMax-H3-Image</b><span>h3.c · text encode<br>50-layer DiT → tiled VAE</span></div>
             <div class="backend"><b>MiniMax-H3</b><span>h3v.c · Ref2VA DiT<br>video VAE + audio VAE → mp4</span></div>
+            <div class="backend"><b>ACE-Music-V1-Flash</b><span>ace_lm.c · ace_dit.c · ace_decoder.c<br>loop LM → DiT flow → folded decoder</span></div>
             <div class="backend"><b>MiniMax-Music3</b><span>music.c · global LM → RVQ<br>flow DiT → Flow-VAE → WAV</span></div>
             <div class="backend"><b>YuE2-3B</b><span>yue2*.c · ABC/codec AR<br>flow NAR → Oobleck VAE → 48 kHz WAV</span></div>
             <div class="backend"><b>Sophon-Realtime-32B-Tag</b><span>rt_realtime.c · VAD<br>thinker → talker → HiFT</span></div>
@@ -293,8 +296,8 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-i18n="s.models.eyebrow">Checkpoints</p>
-        <h2 data-i18n="s.models">Thirteen models across five modalities</h2>
-        <p data-i18n="s.models.sub">Eight text/multimodal models plus image, video, two music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.</p>
+        <h2 data-i18n="s.models">Sixteen models across five modalities</h2>
+        <p data-i18n="s.models.sub">Ten text/multimodal models plus image, video, three music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.</p>
       </div>
       <div class="table-scroll">
         <table>
@@ -360,6 +363,20 @@
               <td data-i18n-label="th.decode" data-i18n="m13.decode">9.5–11.6 tok/s decode · 24–34 tok/s prefill</td>
             </tr>
             <tr>
+              <td data-i18n-label="th.model"><b>Muse-Glimmer-1.5-30B-Uncensored</b><span class="sub" data-i18n="m14.sub">text + image + video understanding · dense 30B BF16</span></td>
+              <td data-i18n-label="th.disk">≈56 GiB<span class="sub" data-i18n="m14.disk">12 shards · resident + wired</span></td>
+              <td data-i18n-label="th.shape" data-i18n="m14.shape">52-layer dense decoder (6656 wide, 32 Q / 2 KV, 3 sliding + 1 full NoPE) · 50-layer ViT-G/14</td>
+              <td data-i18n-label="th.ctx">131072</td>
+              <td data-i18n-label="th.decode" data-i18n="m14.decode">≈6.8 tok/s decode · 102–146 tok/s prefill</td>
+            </tr>
+            <tr>
+              <td data-i18n-label="th.model"><b>minimind-3o-moe</b><span class="sub" data-i18n="m15.sub">text + image understanding · 0.77 GiB resident</span></td>
+              <td data-i18n-label="th.disk">≈0.77 GiB<span class="sub" data-i18n="m15.disk">1 file · BF16 · wired</span></td>
+              <td data-i18n-label="th.shape" data-i18n="m15.shape">8-layer ChatML (768 wide, 8 Q / 4 KV) · 4-expert top-1 MoE · 12-layer SigLIP2 P32-256 tower</td>
+              <td data-i18n-label="th.ctx">32768</td>
+              <td data-i18n-label="th.decode" data-i18n="m15.decode">≈465–490 tok/s decode · ≈2.2–2.6k tok/s image prefill</td>
+            </tr>
+            <tr>
               <td data-i18n-label="th.model"><b>MiniMax-H3-Image</b><span class="sub" data-i18n="m6.sub">text-to-image &amp; editing</span></td>
               <td data-i18n-label="th.disk">≈190 GiB<span class="sub" data-i18n="m6.disk">two trees</span></td>
               <td data-i18n-label="th.shape" data-i18n="m6.shape">Qwen3-VL conditioner → 50-layer DiT → tiled ViT VAE</td>
@@ -386,6 +403,13 @@
               <td data-i18n-label="th.shape" data-i18n="m11.shape">28-layer Mixture-of-Transformers: ABC/codec AR → 64-channel flow-matching NAR → Oobleck VAE</td>
               <td data-i18n-label="th.ctx" data-i18n="m11.ctx">32 steps · 48 kHz stereo</td>
               <td data-i18n-label="th.decode" data-i18n="m11.decode">24.57 min / 180 s song</td>
+            </tr>
+            <tr>
+              <td data-i18n-label="th.model"><b>ACE-Music-V1-Flash</b><span class="sub" data-i18n="m16.sub">caption / lyric text-to-music · 48 kHz stereo</span></td>
+              <td data-i18n-label="th.disk">≈10 GiB<span class="sub" data-i18n="m16.disk">3.63 LM + 0.19 loop + 5.47 DiT + 0.67 decoder</span></td>
+              <td data-i18n-label="th.shape" data-i18n="m16.shape">looped Qwen3.5-2B LM (24 layers, loop depth 2) → two 24-layer text towers → 24-layer DiT flow → folded 2-D decoder</td>
+              <td data-i18n-label="th.ctx" data-i18n="m16.ctx">48 kHz stereo · up to 10 min</td>
+              <td data-i18n-label="th.decode" data-i18n="m16.decode">≈9.66 min / 3 min song (10 steps)</td>
             </tr>
             <tr>
               <td data-i18n-label="th.model"><b>Sophon-Realtime-32B-Tag</b><span class="sub" data-i18n="m9.sub">full-duplex speech</span></td>
@@ -449,7 +473,72 @@
         </div>
         <p data-i18n="perf.yue2.note">One pass writes the whole song at 48 kHz stereo; a vocal 180 s take measured 24.81 min. Wall clock is from a fixed M3 Max / Metal pipeline, not a target rate.</p>
       </div>
-      <p class="note" data-i18n="models.note">Context is not free: KV cache, resident weights and expert banks all draw from the same 80% RAM ceiling. Figures span dated runs and configurations. H3's 72 GiB and Music3's 27.01 GiB are resident/wired subsets; the 1-second, 2-step music figure is a smoke benchmark, while production defaults to 20 seconds and 30 steps.</p>
+      <div class="perf-panel perf-yue2">
+        <div class="perf-heading">
+          <h3 data-i18n="perf.muse.title">Measured · Muse-Glimmer-1.5-30B-Uncensored</h3>
+          <span data-i18n="perf.muse.env">M3 Max · 128 GiB · Metal · dense BF16 · 131072 ctx</span>
+        </div>
+        <div class="perf-grid">
+          <div><b>6.81</b><span data-i18n="perf.muse.decode">tok/s steady decode</span></div>
+          <div><b>109.8</b><span data-i18n="perf.muse.prefill">tok/s text prefill (187 tokens)</span></div>
+          <div><b>50.6 s</b><span data-i18n="perf.muse.image">1024² image encode</span></div>
+          <div><b>67.5 s</b><span data-i18n="perf.muse.req">image request end to end</span></div>
+        </div>
+        <p data-i18n="perf.muse.note">Whole-step Metal decode sustains ≈361 GB/s against a ≈400 GB/s bus — about 90% of the memory ceiling for a 56 GiB BF16 checkpoint. Image and video requests include ViT-G/14 encode time in TTFT. Measured single requests, not target rates.</p>
+      </div>
+      <div class="perf-panel perf-yue2">
+        <div class="perf-heading">
+          <h3 data-i18n="perf.mm.title">Measured · minimind-3o-moe</h3>
+          <span data-i18n="perf.mm.env">M3 Max · 128 GiB · Metal · 0.77 GiB wired</span>
+        </div>
+        <div class="perf-grid">
+          <div><b>490</b><span data-i18n="perf.mm.decode">tok/s decode</span></div>
+          <div><b>3.6k</b><span data-i18n="perf.mm.prefill">tok/s decision prefill (236 tokens)</span></div>
+          <div><b>2.6k</b><span data-i18n="perf.mm.image">tok/s image prefill</span></div>
+          <div><b>0.77 GiB</b><span data-i18n="perf.mm.resident">resident + wired</span></div>
+        </div>
+        <p data-i18n="perf.mm.note">The entire checkpoint — 8-layer ChatML decoder, 4-expert top-1 MoE and a 12-layer SigLIP2 tower — stays resident and wired. An f32-prepacked CPU QKV/O path feeds a batched Metal MoE. Measured single runs, not target rates.</p>
+      </div>
+      <div class="perf-panel perf-yue2">
+        <div class="perf-heading">
+          <h3 data-i18n="perf.ace.title">Measured · ACE-Music-V1-Flash</h3>
+          <span data-i18n="perf.ace.env">M3 Max · 128 GiB · Metal · 10 flow steps</span>
+        </div>
+        <div class="perf-grid">
+          <div><b>9.66 min</b><span data-i18n="perf.ace.total">174.52 s 48 kHz / 24-bit song</span></div>
+          <div><b>224.7 s</b><span data-i18n="perf.ace.lm">global LM · 4,363 tokens</span></div>
+          <div><b>164.6 s</b><span data-i18n="perf.ace.flow">DiT flow · 10 windows × 11 forwards</span></div>
+          <div><b>100</b><span data-i18n="perf.ace.review">WeMM review score · 0 clipped samples</span></div>
+        </div>
+        <p data-i18n="perf.ace.note">Resident BF16 set ≈10 GiB (LM 3.63 + loop state 0.19 + DiT 5.47 + decoder 0.67). The 579.3 s total is tokenize 1.0 + global LM 224.7 + flow 164.6 + vocoder 186.3 + WAV 2.7. Up to 10 minutes per song, 48 kHz stereo. Measured single runs, not target rates.</p>
+      </div>
+      <div class="adapters">
+        <div class="adapters-head">
+          <h3 data-i18n="adapters.title">Companion adapters &amp; drafters</h3>
+          <span data-i18n="adapters.sub">Optional weights loaded beside a checkpoint — not separate models</span>
+        </div>
+        <div class="adapter-grid">
+          <article class="adapter-card">
+            <span class="adapter-kind" data-i18n="ad1.kind">Video LoRA · MiniMax-H3 Ref2VA</span>
+            <h4>Pika-H3-Flex-Turbo-LoRA</h4>
+            <p data-i18n="ad1.body">Few-step Ref2VA adapter with a 2-step draft, 4-step fast and 8-step HD file chosen by steps. 1024² 4-step: 5,734.8 s, corr 0.918, WeMM review 98/100. The 2-step file is a speed draft (3,282.2 s, corr 0.197).</p>
+            <div class="adapter-meta" data-i18n="ad1.meta">19 GiB folder · BF16 deltas on Metal GEMM · lora: "Pika-H3-Flex-Turbo-LoRA"</div>
+          </article>
+          <article class="adapter-card">
+            <span class="adapter-kind" data-i18n="ad2.kind">Video LoRA · MiniMax-H3 Ref2VA</span>
+            <h4>TaoMate-R1</h4>
+            <p data-i18n="ad2.body">Banked F32 adapter (rank 128): a cold bank opens the first chunk, a warm bank continues later chunks; pins 3 distilled steps. 1024² 3-step: 4,669.4 s, DiT 3,146.3 s + video VAE 1,378.5 s, corr 0.929, 102 frames.</p>
+            <div class="adapter-meta" data-i18n="ad2.meta">4.6 GiB · cold + warm banks · lora: true pins steps=3</div>
+          </article>
+          <article class="adapter-card">
+            <span class="adapter-kind" data-i18n="ad3.kind">Speculative drafter · NemoChonk</span>
+            <h4>NemoChonk-Nano-95B-A7B-DFlash2</h4>
+            <p data-i18n="ad3.body">Block-diffusion drafter: 5 layers, hidden 3072, block 16, 81 BF16 tensors loaded fail-closed, with target taps, state snapshot and batched verify. Opt-in and off by default — measured 1.4 tok/s against 9.1 tok/s plain decode, and its batched verify is not bit-identical.</p>
+            <div class="adapter-meta" data-i18n="ad3.meta">1.7 GiB · --drafter / CWICK_DRAFTER · CWICK_NC_SPEC=k</div>
+          </article>
+        </div>
+      </div>
+      <p class="note" data-i18n="models.note">Context is not free: KV cache, resident weights and expert banks all draw from the same 80% RAM ceiling. Figures span dated runs and configurations. H3's 72 GiB, Music3's 27.01 GiB and ACE's 10 GiB are resident/wired subsets; the 1-second, 2-step Music3 figure is a smoke benchmark, while production defaults to 20 seconds and 30 steps. Muse-Glimmer's 56 GiB stays resident and wired with a 13.0 GiB f32 KV arena at 131072 context.</p>
 
     </div>
   </section>
@@ -520,7 +609,7 @@
   var I18N = {
     en: {
       "doc.title": `cwick | Run high-precision models on-device · Landapi`,
-      "meta.desc": `cwick by Landapi — a pure-C on-device engine for thirteen complete text, multimodal and generative checkpoints on Apple Silicon Mac, including Qwen4-35B-A3B-FP8, NemoChonk-Nano-95B-A7B and WeMM-Video-35BA3B, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
+      "meta.desc": `cwick by Landapi — a pure-C on-device engine for sixteen complete text, multimodal and generative checkpoints on Apple Silicon Mac, including Qwen4-35B-A3B-FP8, NemoChonk-Nano-95B-A7B, WeMM-Video-35BA3B, Muse-Glimmer-1.5-30B-Uncensored, ACE-Music-V1-Flash, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
       "skip": `Skip to content`,
       "brand.alt": `Landapi logo`,
       "brand.sub": `On-device AI`,
@@ -530,7 +619,7 @@
 
       "hero.eyebrow": `Pure C · on-device inference engine`,
       "hero.lead": `Run high-precision models on-device.`,
-      "hero.desc": `A pure-C on-device inference engine running thirteen complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Qwen4-35B-A3B-FP8, Inkling-2-Mini, NemoChonk-Nano-95B-A7B, WeMM-Video-35BA3B and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
+      "hero.desc": `A pure-C on-device inference engine running sixteen complete checkpoints across text, image, audio, video, music and speech — including GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, MiniMax-M3.1-Flash, Qwen3.5-9B, Qwen4-35B-A3B-FP8, Inkling-2-Mini, NemoChonk-Nano-95B-A7B, WeMM-Video-35BA3B, Muse-Glimmer-1.5-30B, ACE-Music-V1-Flash and YuE2-3B — on one 128 GiB Apple Silicon Mac, with OpenAI-, Anthropic- and Systemone-compatible APIs plus image, video, music and realtime speech endpoints.`,
       "hero.cta.github": `View on GitHub`,
       "hero.cta.local": `Quick start`,
       "hero.art.alt": `Landapi cwick emblem`,
@@ -538,7 +627,7 @@
       "hero.chip.ceiling": `RAM ceiling`,
       "hero.art.tag": `Why the name`,
       "hero.art.caption": `A wick lets a large body of wax burn: the big MoEs stream from the SSD, the dense and multimedia models stay resident, and only a few gigabytes cross the bus for each token.`,
-      "stat1": `checkpoints: 7 text/multimodal + 5 generation/speech`,
+      "stat1": `checkpoints: 10 text/multimodal + 6 generation/speech`,
       "stat2": `published weight sizes, streamed or resident`,
       "stat3": `RAM ceiling, wired, swap stays flat`,
       "stat4": `launch context for text/multimodal models`,
@@ -548,7 +637,7 @@
 
       "s.arch.eyebrow": `Under the hood`,
       "s.arch": `How a request flows`,
-      "s.arch.sub": `One server, one resident checkpoint at a time, hot-switched across eight text/multimodal backends and five generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.`,
+      "s.arch.sub": `One server, one resident checkpoint at a time, hot-switched across ten text/multimodal backends and six generation or speech pipelines. Text generation is single-slot; read-only endpoints and progress queries stay concurrent so long jobs remain watchable.`,
       "arch.client": `Client — curl, coding agent, desktop chat app, built-in console`,
       "arch.queue": `single-slot text generation queue, arrival order`,
       "arch.side1": `jev.c · one prefill, read the distribution`,
@@ -569,8 +658,8 @@
       "arch.note": `C11 plus seven Objective-C files for Metal, native media decode, MP4 muxing and QR encoding. It links only macOS system frameworks — Accelerate, Metal, CoreImage, ImageIO, CoreGraphics — and the system sqlite3. No Python, no BLAS, no runtime conversion step. One binary, four subcommands: setup, run, serve, doctor.`,
 
       "s.models.eyebrow": `Checkpoints`,
-      "s.models": `Thirteen models across five modalities`,
-      "s.models.sub": `Eight text/multimodal models plus image, video, two music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.`,
+      "s.models": `Sixteen models across five modalities`,
+      "s.models.sub": `Ten text/multimodal models plus image, video, three music and speech pipelines. Text figures are decode rates; generative pipelines are timed per output. Measurements come from dated M3 Max, 128 GiB and Metal runs, not one unified rerun.`,
       "th.model": `Model`,
       "th.disk": `On disk`,
       "th.shape": `Shape`,
@@ -632,6 +721,19 @@
       "m11.shape": `28-layer Mixture-of-Transformers: ABC/codec AR → 64-channel flow-matching NAR → Oobleck VAE`,
       "m11.ctx": `32 steps · 48 kHz stereo`,
       "m11.decode": `24.57 min / 180 s song`,
+      "m14.sub": `text + image + video understanding · dense 30B BF16`,
+      "m14.disk": `12 shards · resident + wired`,
+      "m14.shape": `52-layer dense decoder (6656 wide, 32 Q / 2 KV, 3 sliding + 1 full NoPE) · 50-layer ViT-G/14`,
+      "m14.decode": `≈6.8 tok/s decode · 102–146 tok/s prefill`,
+      "m15.sub": `text + image understanding · 0.77 GiB resident`,
+      "m15.disk": `1 file · BF16 · wired`,
+      "m15.shape": `8-layer ChatML (768 wide, 8 Q / 4 KV) · 4-expert top-1 MoE · 12-layer SigLIP2 P32-256 tower`,
+      "m15.decode": `≈465–490 tok/s decode · ≈2.2–2.6k tok/s image prefill`,
+      "m16.sub": `caption / lyric text-to-music · 48 kHz stereo`,
+      "m16.disk": `3.63 LM + 0.19 loop + 5.47 DiT + 0.67 decoder`,
+      "m16.shape": `looped Qwen3.5-2B LM (24 layers, loop depth 2) → two 24-layer text towers → 24-layer DiT flow → folded 2-D decoder`,
+      "m16.ctx": `48 kHz stereo · up to 10 min`,
+      "m16.decode": `≈9.66 min / 3 min song (10 steps)`,
       "perf.title": `Latest measured · WeMM-Video-35BA3B`,
       "perf.env": `M3 Max · 128 GiB · Metal`,
       "perf.image": `image Chat request`,
@@ -659,7 +761,39 @@
       "perf.yue2.c": `180 s instrumental · wall clock`,
       "perf.yue2.d": `WeMM review score, clipped samples 0`,
       "perf.yue2.note": `One pass writes the whole song at 48 kHz stereo; a vocal 180 s take measured 24.81 min. Wall clock is from a fixed M3 Max / Metal pipeline, not a target rate.`,
-      "models.note": `Context is not free: KV cache, resident weights and expert banks all draw from the same 80% RAM ceiling. Figures span dated runs and configurations. H3's 72 GiB and Music3's 27.01 GiB are resident/wired subsets; the 1-second, 2-step music figure is a smoke benchmark, while production defaults to 20 seconds and 30 steps.`,
+      "perf.muse.title": `Measured · Muse-Glimmer-1.5-30B-Uncensored`,
+      "perf.muse.env": `M3 Max · 128 GiB · Metal · dense BF16 · 131072 ctx`,
+      "perf.muse.decode": `tok/s steady decode`,
+      "perf.muse.prefill": `tok/s text prefill (187 tokens)`,
+      "perf.muse.image": `1024² image encode`,
+      "perf.muse.req": `image request end to end`,
+      "perf.muse.note": `Whole-step Metal decode sustains ≈361 GB/s against a ≈400 GB/s bus — about 90% of the memory ceiling for a 56 GiB BF16 checkpoint. Image and video requests include ViT-G/14 encode time in TTFT. Measured single requests, not target rates.`,
+      "perf.mm.title": `Measured · minimind-3o-moe`,
+      "perf.mm.env": `M3 Max · 128 GiB · Metal · 0.77 GiB wired`,
+      "perf.mm.decode": `tok/s decode`,
+      "perf.mm.prefill": `tok/s decision prefill (236 tokens)`,
+      "perf.mm.image": `tok/s image prefill`,
+      "perf.mm.resident": `resident + wired`,
+      "perf.mm.note": `The entire checkpoint — 8-layer ChatML decoder, 4-expert top-1 MoE and a 12-layer SigLIP2 tower — stays resident and wired. An f32-prepacked CPU QKV/O path feeds a batched Metal MoE. Measured single runs, not target rates.`,
+      "perf.ace.title": `Measured · ACE-Music-V1-Flash`,
+      "perf.ace.env": `M3 Max · 128 GiB · Metal · 10 flow steps`,
+      "perf.ace.total": `174.52 s 48 kHz / 24-bit song`,
+      "perf.ace.lm": `global LM · 4,363 tokens`,
+      "perf.ace.flow": `DiT flow · 10 windows × 11 forwards`,
+      "perf.ace.review": `WeMM review score · 0 clipped samples`,
+      "perf.ace.note": `Resident BF16 set ≈10 GiB (LM 3.63 + loop state 0.19 + DiT 5.47 + decoder 0.67). The 579.3 s total is tokenize 1.0 + global LM 224.7 + flow 164.6 + vocoder 186.3 + WAV 2.7. Up to 10 minutes per song, 48 kHz stereo. Measured single runs, not target rates.`,
+      "adapters.title": `Companion adapters & drafters`,
+      "adapters.sub": `Optional weights loaded beside a checkpoint — not separate models`,
+      "ad1.kind": `Video LoRA · MiniMax-H3 Ref2VA`,
+      "ad1.body": `Few-step Ref2VA adapter with a 2-step draft, 4-step fast and 8-step HD file chosen by steps. 1024² 4-step: 5,734.8 s, corr 0.918, WeMM review 98/100. The 2-step file is a speed draft (3,282.2 s, corr 0.197).`,
+      "ad1.meta": `19 GiB folder · BF16 deltas on Metal GEMM · lora: "Pika-H3-Flex-Turbo-LoRA"`,
+      "ad2.kind": `Video LoRA · MiniMax-H3 Ref2VA`,
+      "ad2.body": `Banked F32 adapter (rank 128): a cold bank opens the first chunk, a warm bank continues later chunks; pins 3 distilled steps. 1024² 3-step: 4,669.4 s, DiT 3,146.3 s + video VAE 1,378.5 s, corr 0.929, 102 frames.`,
+      "ad2.meta": `4.6 GiB · cold + warm banks · lora: true pins steps=3`,
+      "ad3.kind": `Speculative drafter · NemoChonk`,
+      "ad3.body": `Block-diffusion drafter: 5 layers, hidden 3072, block 16, 81 BF16 tensors loaded fail-closed, with target taps, state snapshot and batched verify. Opt-in and off by default — measured 1.4 tok/s against 9.1 tok/s plain decode, and its batched verify is not bit-identical.`,
+      "ad3.meta": `1.7 GiB · --drafter / CWICK_DRAFTER · CWICK_NC_SPEC=k`,
+      "models.note": `Context is not free: KV cache, resident weights and expert banks all draw from the same 80% RAM ceiling. Figures span dated runs and configurations. H3's 72 GiB, Music3's 27.01 GiB and ACE's 10 GiB are resident/wired subsets; the 1-second, 2-step Music3 figure is a smoke benchmark, while production defaults to 20 seconds and 30 steps. Muse-Glimmer's 56 GiB stays resident and wired with a 13.0 GiB f32 KV arena at 131072 context.`,
 
 
 
@@ -766,7 +900,7 @@
 
     zh: {
       "doc.title": `cwick | 端侧跑高精度大模型 · Landapi`,
-      "meta.desc": `Landapi 旗下 cwick —— 纯 C 端侧推理引擎，在 Apple Silicon Mac 上运行 13 个完整的文本、多模态与生成模型，包括 Qwen4-35B-A3B-FP8、NemoChonk-Nano-95B-A7B 与 WeMM-Video-35BA3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
+      "meta.desc": `Landapi 旗下 cwick —— 纯 C 端侧推理引擎，在 Apple Silicon Mac 上运行 16 个完整的文本、多模态与生成模型，包括 Qwen4-35B-A3B-FP8、NemoChonk-Nano-95B-A7B、WeMM-Video-35BA3B、Muse-Glimmer-1.5-30B-Uncensored 与 ACE-Music-V1-Flash，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
       "skip": `跳到正文`,
       "brand.alt": `Landapi 标志`,
       "brand.sub": `端侧推理`,
@@ -776,7 +910,7 @@
 
       "hero.eyebrow": `纯 C · 端侧推理引擎`,
       "hero.lead": `端侧跑高精度大模型`,
-      "hero.desc": `纯 C 端侧推理引擎，在单台 128 GiB Apple Silicon Mac 上运行 13 个完整的文本、图像、音频、视频、音乐与语音模型——包括 GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、Qwen3.5-9B、Qwen4-35B-A3B-FP8、Inkling-2-Mini、NemoChonk-Nano-95B-A7B、WeMM-Video-35BA3B 与 YuE2-3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
+      "hero.desc": `纯 C 端侧推理引擎，在单台 128 GiB Apple Silicon Mac 上运行 16 个完整的文本、图像、音频、视频、音乐与语音模型——包括 GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、Qwen3.5-9B、Qwen4-35B-A3B-FP8、Inkling-2-Mini、NemoChonk-Nano-95B-A7B、WeMM-Video-35BA3B、Muse-Glimmer-1.5-30B、ACE-Music-V1-Flash 与 YuE2-3B，提供 OpenAI / Anthropic / Systemone 兼容接口，以及图像、视频、音乐与实时语音端点。`,
       "hero.cta.github": `在 GitHub 查看`,
       "hero.cta.local": `快速开始`,
       "hero.art.alt": `Landapi cwick 徽标`,
@@ -784,7 +918,7 @@
       "hero.chip.ceiling": `内存上限`,
       "hero.art.tag": `名字的由来`,
       "hero.art.caption": `灯芯是让一大块蜡持续燃烧的那根细线：大型 MoE 从 SSD 流式读取，稠密模型与多模态模型整份常驻，每个 token 真正过总线的只有几 GB。`,
-      "stat1": `13 个 checkpoint：8 个文本/多模态 + 5 个生成/语音`,
+      "stat1": `16 个 checkpoint：10 个文本/多模态 + 6 个生成/语音`,
       "stat2": `发布权重体积，流式读取或整份常驻`,
       "stat3": `内存上限，wired 且 swap 保持平`,
       "stat4": `文本/多模态模型启动上下文`,
@@ -794,7 +928,7 @@
 
       "s.arch.eyebrow": `内部实现`,
       "s.arch": `一次请求怎么走`,
-      "s.arch.sub": `一个服务端，同一时刻只驻留一个模型，在 8 个文本/多模态后端与 5 条生成或语音管线之间按需热切换。文本生成是单槽的；只读端点与进度查询并发应答，所以长任务也能被看着跑完。`,
+      "s.arch.sub": `一个服务端，同一时刻只驻留一个模型，在 10 个文本/多模态后端与 6 条生成或语音管线之间按需热切换。文本生成是单槽的；只读端点与进度查询并发应答，所以长任务也能被看着跑完。`,
       "arch.client": `客户端 —— curl、编程 Agent、桌面聊天应用、内置控制台`,
       "arch.queue": `单槽文本生成队列，按到达顺序`,
       "arch.side1": `jev.c · 一次 prefill，读答案位置的分布`,
@@ -815,8 +949,8 @@
       "arch.note": `C11，外加 7 个 Objective-C 文件，用于 Metal、原生媒体解码、MP4 封装与二维码编码。只链接 macOS 系统框架——Accelerate、Metal、CoreImage、ImageIO、CoreGraphics——以及系统自带的 sqlite3。没有 Python、没有 BLAS、没有运行期转换。一个二进制、四个子命令：setup、run、serve、doctor。`,
 
       "s.models.eyebrow": `适配模型`,
-      "s.models": `十三大模型，横跨五种模态`,
-      "s.models.sub": `8 个文本/多模态模型，加图像、视频、两条音乐与语音五条管线。文本模型给的是 decode 速率，生成管线按每次产出计时。数据来自不同日期的 M3 Max、128 GiB、Metal 实测，并非同一轮统一重测。`,
+      "s.models": `十六个模型，横跨五种模态`,
+      "s.models.sub": `10 个文本/多模态模型，加图像、视频、三条音乐与语音六条管线。文本模型给的是 decode 速率，生成管线按每次产出计时。数据来自不同日期的 M3 Max、128 GiB、Metal 实测，并非同一轮统一重测。`,
       "th.model": `模型`,
       "th.disk": `磁盘占用`,
       "th.shape": `结构`,
@@ -878,6 +1012,19 @@
       "m11.shape": `28 层 Mixture-of-Transformers：ABC/codec AR → 64 通道 flow-matching NAR → Oobleck VAE`,
       "m11.ctx": `32 步 · 48 kHz 立体声`,
       "m11.decode": `180 秒歌曲 24.57 分钟`,
+      "m14.sub": `文本 + 图像 + 视频理解 · 稠密 30B BF16`,
+      "m14.disk": `12 分片 · 常驻且 wired`,
+      "m14.shape": `52 层稠密解码器（6656 宽，32 Q / 2 KV，3 层滑窗 + 1 层全注意力 NoPE）· 50 层 ViT-G/14`,
+      "m14.decode": `decode ≈6.8 tok/s · prefill 102–146 tok/s`,
+      "m15.sub": `文本 + 图像理解 · 0.77 GiB 常驻`,
+      "m15.disk": `单文件 · BF16 · wired`,
+      "m15.shape": `8 层 ChatML（768 宽，8 Q / 4 KV）· 4 专家 top-1 MoE · 12 层 SigLIP2 P32-256 视觉塔`,
+      "m15.decode": `decode ≈465–490 tok/s · 图像 prefill ≈2.2–2.6k tok/s`,
+      "m16.sub": `描述 / 歌词文生音乐 · 48 kHz 立体声`,
+      "m16.disk": `LM 3.63 + 循环 0.19 + DiT 5.47 + 解码器 0.67`,
+      "m16.shape": `循环 Qwen3.5-2B LM（24 层，loop depth 2）→ 两个 24 层文本塔 → 24 层 DiT flow → 折叠 2D 解码器`,
+      "m16.ctx": `48 kHz 立体声 · 最长 10 分钟`,
+      "m16.decode": `3 分钟歌曲 ≈9.66 分钟（10 步）`,
       "perf.title": `最新实测 · WeMM-Video-35BA3B`,
       "perf.env": `M3 Max · 128 GiB · Metal`,
       "perf.image": `图像 Chat 请求`,
@@ -905,7 +1052,39 @@
       "perf.yue2.c": `180 秒纯音乐 · 墙钟`,
       "perf.yue2.d": `WeMM 回评分数，削波样本 0`,
       "perf.yue2.note": `单次整段生成 48 kHz 立体声；180 秒带人声版本实测 24.81 分钟。墙钟来自固定 M3 Max / Metal 管线，不是目标速率。`,
-      "models.note": `上下文不免费：KV 缓存、常驻权重与专家库都从同一个 80% 内存上限里出。数据跨日期与配置；H3 的 72 GiB、Music3 的 27.01 GiB 是常驻子集，1 秒 / 2 步音乐数据是冒烟基准，生产默认是 20 秒、30 步。`,
+      "perf.muse.title": `最新实测 · Muse-Glimmer-1.5-30B-Uncensored`,
+      "perf.muse.env": `M3 Max · 128 GiB · Metal · 稠密 BF16 · 131072 上下文`,
+      "perf.muse.decode": `tok/s 稳态 decode`,
+      "perf.muse.prefill": `tok/s 文本 prefill（187 token）`,
+      "perf.muse.image": `1024² 图像编码`,
+      "perf.muse.req": `图像请求端到端`,
+      "perf.muse.note": `整步 Metal decode 持续 ≈361 GB/s，对照 ≈400 GB/s 的总线——约为 56 GiB BF16 checkpoint 的内存上限 90%。图像与视频请求把 ViT-G/14 编码算进了 TTFT。均为单次实测请求，不是目标速率。`,
+      "perf.mm.title": `最新实测 · minimind-3o-moe`,
+      "perf.mm.env": `M3 Max · 128 GiB · Metal · 0.77 GiB wired`,
+      "perf.mm.decode": `tok/s decode`,
+      "perf.mm.prefill": `tok/s 决策 prefill（236 token）`,
+      "perf.mm.image": `tok/s 图像 prefill`,
+      "perf.mm.resident": `常驻 + wired`,
+      "perf.mm.note": `整份 checkpoint——8 层 ChatML 解码器、4 专家 top-1 MoE 与 12 层 SigLIP2 视觉塔——常驻并 wired。f32 预打包的 CPU QKV/O 路径配 Metal 批处理 MoE。均为单次实测，不是目标速率。`,
+      "perf.ace.title": `最新实测 · ACE-Music-V1-Flash`,
+      "perf.ace.env": `M3 Max · 128 GiB · Metal · 10 步 flow`,
+      "perf.ace.total": `174.52 秒 48 kHz / 24-bit 歌曲`,
+      "perf.ace.lm": `全局 LM · 4,363 token`,
+      "perf.ace.flow": `DiT flow · 10 窗口 × 11 次前向`,
+      "perf.ace.review": `WeMM 回评分数 · 削波样本 0`,
+      "perf.ace.note": `常驻 BF16 集合 ≈10 GiB（LM 3.63 + 循环状态 0.19 + DiT 5.47 + 解码器 0.67）。579.3 秒总耗时 = tokenize 1.0 + 全局 LM 224.7 + flow 164.6 + 声码器 186.3 + WAV 2.7。单首最长 10 分钟，48 kHz 立体声。均为单次实测，不是目标速率。`,
+      "adapters.title": `配套适配器与草稿加速器`,
+      "adapters.sub": `挂在 checkpoint 旁边按需加载的权重——不是独立模型`,
+      "ad1.kind": `视频 LoRA · MiniMax-H3 Ref2VA`,
+      "ad1.body": `少步数 Ref2VA 适配器，2 步草稿、4 步快速与 8 步 HD 三份权重按 steps 选择。1024² 4 步：5,734.8 秒，corr 0.918，WeMM 回评 98/100。2 步文件是速度草稿（3,282.2 秒，corr 0.197）。`,
+      "ad1.meta": `19 GiB 目录 · BF16 增量走 Metal GEMM · lora: "Pika-H3-Flex-Turbo-LoRA"`,
+      "ad2.kind": `视频 LoRA · MiniMax-H3 Ref2VA`,
+      "ad2.body": `分银行 F32 适配器（rank 128）：cold 银行处理首个分块，warm 银行承接后续分块；固定 3 步蒸馏。1024² 3 步：4,669.4 秒，DiT 3,146.3 + 视频 VAE 1,378.5 秒，corr 0.929，102 帧。`,
+      "ad2.meta": `4.6 GiB · cold + warm 两组银行 · lora: true 固定 steps=3`,
+      "ad3.kind": `草稿加速器 · NemoChonk`,
+      "ad3.body": `块扩散草稿模型：5 层、hidden 3072、块大小 16，81 个 BF16 张量按失败即停装入，带目标层抽头、状态快照与批量验证。需显式开启、默认关闭——实测 1.4 tok/s，对照普通 decode 9.1 tok/s；其批量验证并非逐位一致。`,
+      "ad3.meta": `1.7 GiB · --drafter / CWICK_DRAFTER · CWICK_NC_SPEC=k`,
+      "models.note": `上下文不免费：KV 缓存、常驻权重与专家库都从同一个 80% 内存上限里出。数据跨日期与配置；H3 的 72 GiB、Music3 的 27.01 GiB 与 ACE 的 10 GiB 是常驻子集，1 秒 / 2 步的 Music3 数据是冒烟基准，生产默认是 20 秒、30 步。Muse-Glimmer 的 56 GiB 整份常驻并 wired，131072 上下文配 13.0 GiB f32 KV 池。`,
 
 
 

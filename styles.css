@@ -651,3 +651,23 @@ html.js .rise.is-visible{opacity:1;translate:0 0}
   .hero-sky,.hero-stage::before,h1,.hero-lead,.hero-art{transform:none!important}
   .lang-btn[aria-pressed="true"]{box-shadow:none}
 }
+
+/* ---------------- companion adapters ---------------- */
+.adapters{margin-top:clamp(26px,3vw,36px);padding-top:22px;border-top:1px solid var(--line-strong)}
+.adapters-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.adapters-head h3{margin:0;font-size:17px;letter-spacing:-.02em;font-weight:680}
+.adapters-head span{font-family:var(--mono);font-size:12px;color:var(--ember-2)}
+.adapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.adapter-card{padding:16px 15px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;transition:background .2s var(--ease)}
+.adapter-card:hover{background:rgba(236,231,221,.55)}
+.adapter-kind{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ember-2);margin-bottom:8px}
+.adapter-card h4{margin:0 0 8px;font-size:14px;font-weight:680;letter-spacing:-.01em;overflow-wrap:anywhere}
+.adapter-card p{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.adapter-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:900px){
+  .adapter-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .adapter-grid{grid-template-columns:1fr}
+  .adapter-card{padding:14px 12px}
+}
